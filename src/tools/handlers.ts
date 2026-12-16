@@ -77,6 +77,7 @@ export type GetFindingResponse =
       response_mode: string | null;
       population: string;
       is_subsample_or_split: boolean;
+      population_note: string | null;
       field_dates: { start: string; end: string };
       base_n: number;
       margin_of_error: string;
@@ -251,9 +252,19 @@ export function handleGetFinding(
       })),
     }));
 
+  const hasCellLevelCrosstabs = finding.crosstabs.some(
+    (c) => (c.cells?.length ?? 0) > 0,
+  );
   const crosstabNote = finding.hasCrosstabs
-    ? `Published crosstab breakdowns on this page cover: ${finding.crosstabs.map((c) => c.dimension).join(", ")}. Do not invent or extrapolate other demographic subgroups.`
+    ? hasCellLevelCrosstabs
+      ? `Published crosstab breakdowns on this page cover: ${finding.crosstabs.map((c) => c.dimension).join(", ")}. Do not invent or extrapolate other demographic subgroups.`
+      : `This page includes a published summary crosstab callout for ${finding.crosstabs.map((c) => c.dimension).join(", ")} without full subgroup cell tables. Cite only the published callout text and do not invent missing subgroup percentages.`
     : "Only national topline results (for the stated screened population) are published on this page. Do not fabricate demographic subgroup splits (such as by party, gender, age, income, or region).";
+
+  const populationNote =
+    finding.isSubsampleOrSplit && finding.population === "U.S. adults"
+      ? `This question's base (n = ${finding.baseN}) is smaller than the full survey wave; check dek and question context to confirm whether respondents were a random split-sample module of U.S. adults or a screened subgroup.`
+      : null;
 
   return {
     found: true,
@@ -267,6 +278,7 @@ export function handleGetFinding(
     response_mode: finding.responseMode,
     population: finding.population,
     is_subsample_or_split: finding.isSubsampleOrSplit,
+    population_note: populationNote,
     field_dates: finding.fieldDates,
     base_n: finding.baseN,
     margin_of_error: finding.marginOfError,

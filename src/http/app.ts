@@ -17,10 +17,16 @@ const DEFAULT_RATE_LIMIT: RateLimitConfig = {
   windowMs: 60_000,
 };
 
-function withCors(response: Response): Response {
+const MAX_MCP_BODY_BYTES = 64 * 1024;
+
+function withCors(response: Response, noStore = false): Response {
   const headers = new Headers(response.headers);
   for (const [k, v] of Object.entries(CORS_HEADERS)) {
     headers.set(k, v);
+  }
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (noStore) {
+    headers.set("Cache-Control", "no-store");
   }
   return new Response(response.body, {
     status: response.status,
@@ -176,19 +182,38 @@ export async function handleMcpRequest(
     );
   }
 
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_MCP_BODY_BYTES) {
+    return withCors(
+      new Response(
+        JSON.stringify({
+          jsonrpc: "2.0",
+          error: { code: -32000, message: "Request body too large." },
+          id: null,
+        }),
+        {
+          status: 413,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        },
+      ),
+      true,
+    );
+  }
+
   const server = createVerasightMcpServer(store, {
     clientName: getClientLabel(request),
   });
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
+    maxRequestBodySize: MAX_MCP_BODY_BYTES,
   });
 
   try {
     await server.connect(transport);
     const normalized = normalizeMcpRequest(request);
     const response = await transport.handleRequest(normalized);
-    return withCors(response);
+    return withCors(response, true);
   } finally {
     await transport.close().catch(() => {});
     await server.close().catch(() => {});

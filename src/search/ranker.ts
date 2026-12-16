@@ -146,6 +146,29 @@ function normalizeToken(raw: string): string {
   return token;
 }
 
+const PHRASE_EXPANSIONS: ReadonlyArray<{
+  pattern: RegExp;
+  addTerms: string[];
+}> = [
+  { pattern: /\bcost of living\b/i, addTerms: ["rising", "price", "inflation"] },
+  { pattern: /\belectric vehicles?\b/i, addTerms: ["ev"] },
+  { pattern: /\b(ozempic|wegovy)\b/i, addTerms: ["glp-1", "glp"] },
+  { pattern: /\bnarcan\b/i, addTerms: ["naloxone"] },
+  { pattern: /\bnaloxone\b/i, addTerms: ["narcan"] },
+];
+
+function expandDomainTerms(rawQuery: string, baseTerms: string[]): string[] {
+  const expanded = new Set(baseTerms);
+  for (const rule of PHRASE_EXPANSIONS) {
+    if (rule.pattern.test(rawQuery)) {
+      for (const t of rule.addTerms) {
+        expanded.add(t);
+      }
+    }
+  }
+  return [...expanded];
+}
+
 export function tokenize(text: string): string[] {
   const lower = text.toLowerCase();
   // Capture hyphenated tokens (e.g. glp-1, covid-19) and alphanumeric words with strict boundaries
@@ -373,11 +396,16 @@ export function createFindingsIndex(manifest: ParsedManifest): FindingsIndex {
     const allQueryTokens = [...new Set(tokenize(rawQuery))];
 
     // Separate substantive content terms from generic survey/recency meta terms
-    const substantiveTerms = allQueryTokens.filter(
+    const baseSubstantiveTerms = allQueryTokens.filter(
       (t) => !META_QUERY_TERMS.has(t),
     );
+    const substantiveTerms = expandDomainTerms(rawQuery, baseSubstantiveTerms);
     const scoringTerms =
       substantiveTerms.length > 0 ? substantiveTerms : allQueryTokens;
+    const baseTermCount =
+      baseSubstantiveTerms.length > 0
+        ? baseSubstantiveTerms.length
+        : allQueryTokens.length;
 
     const cleanPhrase = rawQuery
       .toLowerCase()
@@ -473,10 +501,18 @@ export function createFindingsIndex(manifest: ParsedManifest): FindingsIndex {
       // Coverage weighting: require meaningful overlap on multi-term queries (stricter when unseen terms appear)
       const idfCoverage = totalIdfSum > 0 ? matchedIdfSum / totalIdfSum : 0;
       const minCoverage = unseenTermCount > 0 ? 0.55 : 0.34;
-      if (scoringTerms.length >= 3 && idfCoverage < minCoverage) {
+      if (baseTermCount >= 3 && idfCoverage < minCoverage) {
         continue;
       }
-      if (unseenTermCount > 0 && matchedSubstantive < 2 && scoringTerms.length >= 2) {
+      // On 2-term queries (e.g. "gun control"), reject documents matching only the lower-IDF generic term
+      if (
+        baseTermCount === 2 &&
+        matchedSubstantive === 1 &&
+        idfCoverage < 0.52
+      ) {
+        continue;
+      }
+      if (unseenTermCount > 0 && matchedSubstantive < 2 && baseTermCount >= 2) {
         continue;
       }
 

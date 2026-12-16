@@ -138,6 +138,7 @@ describe("HTTP MCP server", () => {
     const handler = makeTestHandler();
     const res = await handler(new Request("https://mcp.verasight.io/health"));
     expect(res.status).toBe(200);
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     const json = (await res.json()) as Record<string, unknown>;
     expect(json.status).toBe("ok");
     expect(json.generated_at).toBe("2026-12-16T18:02:10.328Z");
@@ -288,5 +289,20 @@ describe("HTTP MCP server", () => {
       new Request("https://mcp.verasight.io/mcp", { method: "DELETE" }),
     );
     expect(thirdRes.status).toBe(429);
+
+    // Oversized POST body rejected with 413
+    const fresh = makeTestHandler();
+    const bigRes = await fresh(
+      new Request("https://mcp.verasight.io/mcp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": String(100 * 1024),
+        },
+        body: "{}",
+      }),
+    );
+    expect(bigRes.status).toBe(413);
+    expect(bigRes.headers.get("cache-control")).toBe("no-store");
   });
 });
