@@ -1,0 +1,5 @@
+workspace/
+.git/
+eval-results/
+*.log
+.DS_Store
