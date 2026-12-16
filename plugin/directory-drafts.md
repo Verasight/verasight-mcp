@@ -10,10 +10,15 @@ Draft listing metadata for the Claude Connector Directory and OpenAI Plugin Dire
   `Search published U.S. survey findings from data.verasight.io and Verasight Self-Serve methodology docs.`
 - **Description** (limit: 2,000 chars; actual: 555 chars):
   `Access Verasight's published, read-only Data Library of U.S. public opinion surveys across AI and technology, culture, health, money, politics, and sports, along with Verasight Self-Serve documentation. Every finding returns verbatim question wording, exact weighted shares, unweighted counts, screened population labels, field dates, sample size (n), margin of error, and canonical data.verasight.io links. When the Data Library does not cover a topic, date range, forecast, or demographic subgroup, the server declines cleanly rather than extrapolating.`
-- **Endpoint URL (target):** `https://mcp.verasight.io/mcp`
+- **Staging endpoint URL:** `https://verasight-mcp.vercel.app/mcp`
+- **Production endpoint URL (target):** `https://mcp.verasight.io/mcp`
 - **Auth type:** None (public read-only)
+- **Website URL:** `https://data.verasight.io`
 - **Docs URL:** `https://www.verasight.io/docs`
-- **Data Library URL:** `https://data.verasight.io`
+- **Privacy Policy URL (verified HTTP 200):** `https://www.verasight.io/privacy`
+- **Terms of Service URL (verified HTTP 200):** `https://www.verasight.io/terms`
+- **Support URL / contact (verified HTTP 200):** `https://www.verasight.io/docs/help/faq` / `research@verasight.io`
+- **Square logo (verified HTTP 200):** `https://data.verasight.io/icon-512.png` (512x512 PNG) and `https://data.verasight.io/favicon.svg` (SVG)
 
 ### Example prompts
 

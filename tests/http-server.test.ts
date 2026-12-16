@@ -183,11 +183,20 @@ describe("HTTP MCP server", () => {
       result: {
         protocolVersion: string;
         instructions: string;
-        serverInfo: { name: string };
+        serverInfo: {
+          name: string;
+          title?: string;
+          websiteUrl?: string;
+          icons?: Array<{ src: string }>;
+        };
       };
     };
     expect(initJson.result.serverInfo.name).toBe("verasight-data-library");
+    expect(initJson.result.serverInfo.title).toBe("Verasight Data Library");
+    expect(initJson.result.serverInfo.websiteUrl).toBe("https://data.verasight.io");
+    expect(initJson.result.serverInfo.icons?.length).toBeGreaterThanOrEqual(1);
     expect(initJson.result.instructions).toContain("data.verasight.io");
+    expect(initJson.result.instructions).not.toMatch(/\bpricing\b/i);
 
     // tools/list with MCP-Protocol-Version: 2026-07-28
     const listRes = await handler(
@@ -206,6 +215,9 @@ describe("HTTP MCP server", () => {
       result: {
         tools: Array<{
           name: string;
+          title?: string;
+          description?: string;
+          inputSchema?: unknown;
           annotations?: {
             readOnlyHint?: boolean;
             destructiveHint?: boolean;
@@ -223,6 +235,8 @@ describe("HTTP MCP server", () => {
     ]);
     for (const tool of listJson.result.tools) {
       expect(tool.name.length).toBeLessThanOrEqual(64);
+      expect(tool.title).toBeTruthy();
+      expect(JSON.stringify(tool)).not.toMatch(/\bpricing\b/i);
       expect(tool.annotations).toEqual({
         readOnlyHint: true,
         destructiveHint: false,

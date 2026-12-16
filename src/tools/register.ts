@@ -11,6 +11,7 @@ import {
 } from "./handlers.js";
 
 export const SERVER_NAME = "verasight-data-library";
+export const SERVER_TITLE = "Verasight Data Library";
 export const SERVER_VERSION = "0.1.0";
 
 export const SERVER_INSTRUCTIONS = [
@@ -21,7 +22,7 @@ export const SERVER_INSTRUCTIONS = [
   "3. Always state the exact weighted share, screened population (for example, U.S. adults vs. weekly Instagram users or non-crypto owners), field dates, sample size (n), and margin of error (+/- X%).",
   "4. Always include the canonical data.verasight.io URL (and the source report URL when linked).",
   "5. Decline clearly when the Data Library has no published data on a topic, date range, forecast, outside pollster, or unpublished demographic subgroup. Never extrapolate, interpolate, or invent subgroup crosstabs that are not returned in the tool output.",
-  "6. For questions about Verasight methodology, sample types, weighting, pricing, or running a Self-Serve study, use search_self_serve_docs and cite the canonical verasight.io/docs URL.",
+  "6. For questions about Verasight methodology, sample types, weighting, data files, or Self-Serve study documentation, use search_self_serve_docs and cite the canonical verasight.io/docs URL.",
 ].join("\n");
 
 const READ_ONLY_ANNOTATIONS = {
@@ -38,7 +39,28 @@ export function createVerasightMcpServer(
   const server = new McpServer(
     {
       name: SERVER_NAME,
+      title: SERVER_TITLE,
       version: SERVER_VERSION,
+      description:
+        "Public, read-only access to published Verasight U.S. survey findings (data.verasight.io) and Self-Serve documentation (verasight.io/docs).",
+      websiteUrl: "https://data.verasight.io",
+      icons: [
+        {
+          src: "https://data.verasight.io/favicon.svg",
+          mimeType: "image/svg+xml",
+          sizes: ["any"],
+        },
+        {
+          src: "https://data.verasight.io/icon-192.png",
+          mimeType: "image/png",
+          sizes: ["192x192"],
+        },
+        {
+          src: "https://data.verasight.io/icon-512.png",
+          mimeType: "image/png",
+          sizes: ["512x512"],
+        },
+      ],
     },
     {
       instructions: SERVER_INSTRUCTIONS,
@@ -209,14 +231,14 @@ export function createVerasightMcpServer(
     {
       title: "Search Verasight Self-Serve Documentation",
       description:
-        "Search Verasight Self-Serve documentation (verasight.io/docs) for methodology, sample types, respondent verification, survey weighting, pricing grid, data file format, and instructions for running a study. Returns factual excerpts and canonical documentation URLs.",
+        "Search Verasight Self-Serve documentation (verasight.io/docs) for methodology, sample types, respondent verification, survey weighting, data file format, and study setup instructions. Returns factual excerpts and canonical documentation URLs.",
       inputSchema: {
         query: z
           .string()
           .min(1)
           .max(300)
           .describe(
-            "Documentation query (for example, 'pricing per complete', 'survey weights CPS', 'redirect links Qualtrics').",
+            "Documentation query (for example, 'survey weights CPS', 'sample types general population', 'redirect links Qualtrics').",
           ),
         limit: z
           .number()
