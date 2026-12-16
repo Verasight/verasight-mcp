@@ -1,20 +1,39 @@
 # Verasight MCP
 
-Public, read-only Model Context Protocol (MCP) server and ChatGPT/Claude plugin package for the [Verasight Data Library](https://data.verasight.io) and [Verasight Self-Serve Docs](https://www.verasight.io/docs).
+Public, read-only Streamable HTTP Model Context Protocol (MCP) server and companion ChatGPT/Claude plugin package for the [Verasight Data Library](https://data.verasight.io) and [Verasight Self-Serve Docs](https://www.verasight.io/docs).
 
-## Status
-
-Scaffolded for Phase 1 build. Implementation starts in the next build session from `workspace/plans/2026-12-16-phase-1-mcp.md`.
-
-## Planned layout
+## Layout
 
 | Path | Role |
 | --- | --- |
-| `AGENTS.md` | Agent operating rules, data boundaries, and verification contract (`CLAUDE.md` symlinks here). |
-| `src/` | (Planned) Streamable HTTP MCP server, public manifest loader, search/ranking engine, and read-only tools. |
-| `evals/` | (Planned) 120-prompt golden test set and deterministic citation/accuracy grader. |
-| `plugin/` | (Planned) ChatGPT Plugin Directory skill, manifest assets, and submission artifacts. |
+| `src/data/` | Zod manifest schema (`structured-output.json`), Self-Serve docs parser (`llms-full.txt`), and TTL in-memory store with singleflight caching. |
+| `src/search/` | Weighted-field BM25 + lexical ranker with strict token boundaries, year checks, and recency decay. |
+| `src/tools/` | Four read-only MCP tool handlers (`search_findings`, `get_finding`, `list_topics_and_waves`, `search_self_serve_docs`) and MCP server registration. |
+| `src/http/` | Stateless Streamable HTTP transport (`POST`/`GET`/`DELETE`/`OPTIONS /mcp`), `/health`, `/.well-known/openai-apps-challenge`, and per-IP rate limiting. |
+| `src/node-server.ts` | Local Node HTTP server entrypoint. |
+| `api/` | Vercel serverless function entrypoints (`api/mcp.ts`, `api/health.ts`, `api/openai-challenge.ts`). |
+| `evals/` | 120-prompt golden evaluation suite (`evals/golden-120.json`) and deterministic pass-bar grader (`evals/run-eval.ts`). |
+| `plugin/` | Companion ChatGPT/Claude skill instructions (`SKILL.md`) and directory listing drafts (`directory-drafts.md`). |
+| `tests/` | Unit tests, HTTP transport tests, and live contract tests (`tests/live-contract.test.ts`). |
 | `workspace/` | Local ignored operator notes and active Phase 1 plan (not committed or deployed). |
+
+## Commands
+
+```bash
+npm install
+npm run dev          # start local HTTP server on PORT (default 3080)
+npm test             # run unit and HTTP server tests (offline-safe)
+npm run test:live    # run live contract tests against data.verasight.io and verasight.io/docs
+npm run eval         # run 120-prompt deterministic citation and ranking evaluation
+npm run typecheck    # run TypeScript type checking
+npm run build        # compile to dist/
+```
+
+## Endpoints
+
+- `POST /mcp` (stateless Streamable HTTP MCP endpoint; `GET /mcp` returns 405, `DELETE /mcp` returns 200)
+- `GET /health` (returns loaded manifest `generated_at`, `page_count`, `wave_count`, `docs_page_count`, and `cache_age_seconds`)
+- `GET /.well-known/openai-apps-challenge` (returns plain-text `OPENAI_APPS_CHALLENGE_TOKEN` env var when configured)
 
 ## Data boundary
 

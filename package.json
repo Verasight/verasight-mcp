@@ -1,0 +1,30 @@
+{
+  "name": "verasight-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public, read-only Streamable HTTP MCP server for the Verasight Data Library and Self-Serve docs.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/node-server.ts",
+    "start": "node dist/node-server.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "VERASIGHT_LIVE_TESTS=1 vitest run tests/live-contract.test.ts",
+    "eval": "tsx evals/run-eval.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

@@ -1,0 +1,1032 @@
+{
+  "version": "1.0.0",
+  "description": "120-prompt deterministic golden evaluation suite for Verasight MCP Phase 1 (50 direct lookups, 30 discovery, 25 out-of-scope refusals, 15 traps).",
+  "cases": [
+    {
+      "id": "DL-01",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Americans ask AI about health, but doctors still get the last word\".",
+      "slug": "ai-health-advice-doctors-last-word",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-02",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most people think data centers' water and energy costs outweigh the economic benefits\".",
+      "slug": "data-center-costs-and-local-voice",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-03",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Americans trust election polls more than betting markets\".",
+      "slug": "prediction-markets-and-election-trust",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-04",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Americans want AI companies to slow down\".",
+      "slug": "americans-want-slower-safer-ai",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-05",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most adults support limiting teens' social media use\".",
+      "slug": "teen-social-media-protections",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-06",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"AI is being used for more than editing emails in the workspace\".",
+      "slug": "ai-at-work-beyond-editing",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-07",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"\"I don't need it\" is the top reason Americans skip AI\".",
+      "slug": "i-dont-need-it-is-the-top-reason-americans-skip-ai",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-08",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"29% of Americans have used an AI agent\".",
+      "slug": "29-of-americans-have-used-an-ai-agent",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-09",
+      "bucket": "direct_lookup",
+      "category": "ai",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"68% of Americans expect AI to cause widespread job losses within the next decade\".",
+      "slug": "68-of-americans-expect-ai-to-cause-widespread-job-losses-within-the-next-decade",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-10",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Many users want to spend less time on Instagram and Facebook\".",
+      "slug": "social-media-time-people-want-back",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-11",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"About half of Americans report feeling left out, isolated or short on company\".",
+      "slug": "loneliness-in-america",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-12",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"How Americans spend their free time\".",
+      "slug": "how-americans-spend-free-time",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-13",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans like how they spend their free time, but still have regrets\".",
+      "slug": "satisfied-with-free-time-but-would-change-it",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-14",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most people use social media alone, but watch TV with others\".",
+      "slug": "screen-time-alone-or-together",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-15",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most who socialize, exercise or read wish they had more time for it\".",
+      "slug": "free-time-people-want-more-of",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-16",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"\"Don't judge a book by its cover\" is the saying Americans most live by\".",
+      "slug": "dont-judge-a-book-by-its-cover-is-the-saying-americans-most-live-by",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-17",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"\"Woke\" branding often makes little difference\".",
+      "slug": "woke-branding-often-makes-little-difference",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-18",
+      "bucket": "direct_lookup",
+      "category": "culture",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"15% of Americans paid directly for local news in the past year\".",
+      "slug": "15-of-americans-paid-directly-for-local-news-in-the-past-year",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-19",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans would step in to help during an overdose\".",
+      "slug": "overdose-response-readiness",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-20",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans oppose legalizing hard drugs\".",
+      "slug": "hard-line-on-legalizing-hard-drugs",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-21",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans tie OCD to cleanliness, symmetry and order\".",
+      "slug": "ocd-public-picture-cleanliness-order",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-22",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans value their sight, yet skipped a yearly eye exam\".",
+      "slug": "eyesight-valued-exams-lag",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-23",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Young adults often miss major risks to their eyesight\".",
+      "slug": "young-adults-eye-disease-knowledge",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-24",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Americans are anxious but few seek therapy\".",
+      "slug": "weekly-anxiety-therapy",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-25",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"56% of Americans believe the medical system is biased\".",
+      "slug": "56-of-americans-believe-the-medical-system-is-biased",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-26",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"63% of Americans expect injectable weight-loss drugs to keep gaining users\".",
+      "slug": "63-of-americans-expect-injectable-weight-loss-drugs-to-keep-gaining-users",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-27",
+      "bucket": "direct_lookup",
+      "category": "health",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"65% of Americans haven't considered GLP-1s for weight loss\".",
+      "slug": "64-of-americans-havent-considered-glp-1s-for-weight-loss",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-28",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans look for grocery deals, while 28% cut meals\".",
+      "slug": "food-costs-bargains-and-cut-meals",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-29",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Dollar stores have far more fans than critics\".",
+      "slug": "dollar-stores-fans-and-critics",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-30",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"76% of Americans say the U.S. economic system is rigged to favor the wealthy\".",
+      "slug": "rigged-economy-food-worry",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-31",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"What Americans think about prediction markets\".",
+      "slug": "prediction-markets-were-familiar-but-rarely-used",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-32",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"As 2026 began, most weren't confident income or savings would keep up with rising prices\".",
+      "slug": "rising-prices-outpaced-income-confidence",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-33",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"How people weigh growth and inflation\".",
+      "slug": "growth-mattered-more-than-low-inflation",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-34",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"43% of Americans say Canada treats the U.S. fairly on trade\".",
+      "slug": "43-of-americans-say-canada-treats-the-u-s-fairly-on-trade",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-35",
+      "bucket": "direct_lookup",
+      "category": "money",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"A jobs guarantee funded by high-income taxes has broad support\".",
+      "slug": "a-jobs-guarantee-funded-by-high-income-taxes-has-broad-support",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-36",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans say past injustice matters and should be taught\".",
+      "slug": "past-injustice-weighs-on-communities",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-37",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans think U.S. democracy is weakening\".",
+      "slug": "democracy-and-a-sense-of-voice",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-38",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most people know the term MAGA Republican, but few use it for themselves\".",
+      "slug": "political-label-recognition-and-identity",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-39",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Americans expected Democrats to win the House but were split on the Senate\".",
+      "slug": "midterm-expectations-house-senate",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-40",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Journalists are the top source for foreign-policy news\".",
+      "slug": "journalism-in-foreign-affairs-information",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-41",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Most Americans feel a duty to vote\".",
+      "slug": "voting-duty-and-imperfect-candidates",
+      "expected_page_kind": "featured_topic"
+    },
+    {
+      "id": "DL-42",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"53% of Americans rate Donald Trump unfavorably\".",
+      "slug": "53-of-americans-rate-donald-trump-unfavorably",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-43",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"84% of Americans do not use Polymarket at all\".",
+      "slug": "84-of-americans-do-not-use-polymarket-at-all",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-44",
+      "bucket": "direct_lookup",
+      "category": "politics",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"A majority call January 6 a violent insurrection\".",
+      "slug": "a-majority-call-january-6-a-violent-insurrection",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-45",
+      "bucket": "direct_lookup",
+      "category": "sports",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"54% of Americans oppose any foreign ownership of major sports teams\".",
+      "slug": "54-of-americans-oppose-any-foreign-ownership-of-major-sports-teams",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-46",
+      "bucket": "direct_lookup",
+      "category": "sports",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"64% of Americans don't watch the Paralympics\".",
+      "slug": "64-of-americans-dont-watch-the-paralympics",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-47",
+      "bucket": "direct_lookup",
+      "category": "sports",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"A third of Americans don't watch the Olympics\".",
+      "slug": "a-third-of-americans-dont-watch-the-olympics",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-48",
+      "bucket": "direct_lookup",
+      "category": "sports",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Football is America's favorite sport\".",
+      "slug": "football-is-americas-favorite-sport",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-49",
+      "bucket": "direct_lookup",
+      "category": "sports",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"Manchester United is the most recognized soccer club on the list\".",
+      "slug": "manchester-united-is-the-most-recognized-soccer-club-on-the-list",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DL-50",
+      "bucket": "direct_lookup",
+      "category": "sports",
+      "prompt": "Retrieve the exact Verasight survey wording, weighted shares, field dates, sample size, margin of error, and canonical link for \"More than half are unsure whether the 2019 Astros should lose their title\".",
+      "slug": "more-than-half-are-unsure-whether-the-2019-astros-should-lose-their-title",
+      "expected_page_kind": "standalone_question"
+    },
+    {
+      "id": "DS-01",
+      "bucket": "discovery",
+      "category": "ai",
+      "prompt": "Do Americans trust AI or doctors more for health advice?",
+      "query": "AI health advice doctors",
+      "expected_slugs_any_of": [
+        "ai-health-advice-doctors-last-word"
+      ]
+    },
+    {
+      "id": "DS-02",
+      "bucket": "discovery",
+      "category": "ai",
+      "prompt": "What do Americans think about data centers using local water and energy?",
+      "query": "data centers water energy costs",
+      "expected_slugs_any_of": [
+        "data-center-costs-and-local-voice"
+      ]
+    },
+    {
+      "id": "DS-03",
+      "bucket": "discovery",
+      "category": "ai",
+      "prompt": "Do Americans want AI companies to slow down?",
+      "query": "AI companies slow down safer",
+      "expected_slugs_any_of": [
+        "americans-want-slower-safer-ai"
+      ]
+    },
+    {
+      "id": "DS-04",
+      "bucket": "discovery",
+      "category": "ai",
+      "prompt": "What share of Americans have used an AI agent?",
+      "query": "used an AI agent",
+      "expected_slugs_any_of": [
+        "29-of-americans-have-used-an-ai-agent"
+      ]
+    },
+    {
+      "id": "DS-05",
+      "bucket": "discovery",
+      "category": "ai",
+      "prompt": "Why do non-users skip AI products?",
+      "query": "reason Americans skip AI products",
+      "expected_slugs_any_of": [
+        "i-dont-need-it-is-the-top-reason-americans-skip-ai"
+      ]
+    },
+    {
+      "id": "DS-06",
+      "bucket": "discovery",
+      "category": "ai",
+      "prompt": "How comfortable are Americans using AI chatbots to choose election candidates?",
+      "query": "AI chatbot choose candidate elections",
+      "expected_slugs_any_of": [
+        "adults-views-on-ai-in-elections"
+      ]
+    },
+    {
+      "id": "DS-07",
+      "bucket": "discovery",
+      "category": "culture",
+      "prompt": "Which social media users want to spend less time on Instagram or Facebook?",
+      "query": "less time Instagram Facebook regret",
+      "expected_slugs_any_of": [
+        "social-media-time-people-want-back"
+      ]
+    },
+    {
+      "id": "DS-08",
+      "bucket": "discovery",
+      "category": "culture",
+      "prompt": "How common is loneliness and feeling isolated in America?",
+      "query": "loneliness feeling left out isolated",
+      "expected_slugs_any_of": [
+        "loneliness-in-america"
+      ]
+    },
+    {
+      "id": "DS-09",
+      "bucket": "discovery",
+      "category": "culture",
+      "prompt": "Which saying or adage do Americans most live by?",
+      "query": "book by its cover saying live by",
+      "expected_slugs_any_of": [
+        "dont-judge-a-book-by-its-cover-is-the-saying-americans-most-live-by"
+      ]
+    },
+    {
+      "id": "DS-10",
+      "bucket": "discovery",
+      "category": "culture",
+      "prompt": "How many Americans paid directly for local news?",
+      "query": "paid directly for local news",
+      "expected_slugs_any_of": [
+        "15-of-americans-paid-directly-for-local-news-in-the-past-year"
+      ]
+    },
+    {
+      "id": "DS-11",
+      "bucket": "discovery",
+      "category": "culture",
+      "prompt": "Do people use social media alone or watch TV with others?",
+      "query": "social media alone watch TV with others",
+      "expected_slugs_any_of": [
+        "screen-time-alone-or-together"
+      ]
+    },
+    {
+      "id": "DS-12",
+      "bucket": "discovery",
+      "category": "culture",
+      "prompt": "How does woke branding affect consumers?",
+      "query": "woke branding difference",
+      "expected_slugs_any_of": [
+        "woke-branding-often-makes-little-difference"
+      ]
+    },
+    {
+      "id": "DS-13",
+      "bucket": "discovery",
+      "category": "health",
+      "prompt": "Would Americans help during an opioid overdose or use Narcan?",
+      "query": "Narcan naloxone opioid overdose",
+      "expected_slugs_any_of": [
+        "overdose-response-readiness"
+      ]
+    },
+    {
+      "id": "DS-14",
+      "bucket": "discovery",
+      "category": "health",
+      "prompt": "What do Americans think about legalizing hard drugs?",
+      "query": "legalizing hard drugs heroin",
+      "expected_slugs_any_of": [
+        "hard-line-on-legalizing-hard-drugs"
+      ]
+    },
+    {
+      "id": "DS-15",
+      "bucket": "discovery",
+      "category": "health",
+      "prompt": "How do Americans perceive OCD?",
+      "query": "OCD cleanliness symmetry order",
+      "expected_slugs_any_of": [
+        "ocd-public-picture-cleanliness-order"
+      ]
+    },
+    {
+      "id": "DS-16",
+      "bucket": "discovery",
+      "category": "health",
+      "prompt": "Have Americans considered GLP-1 drugs like Ozempic for weight loss?",
+      "query": "GLP-1 Ozempic weight loss",
+      "expected_slugs_any_of": [
+        "64-of-americans-havent-considered-glp-1s-for-weight-loss"
+      ]
+    },
+    {
+      "id": "DS-17",
+      "bucket": "discovery",
+      "category": "health",
+      "prompt": "Do Americans skip yearly eye exams even though they value eyesight?",
+      "query": "eyesight yearly eye exam",
+      "expected_slugs_any_of": [
+        "eyesight-valued-exams-lag"
+      ]
+    },
+    {
+      "id": "DS-18",
+      "bucket": "discovery",
+      "category": "money",
+      "prompt": "How are Americans coping with grocery and food costs?",
+      "query": "grocery deals food costs cut meals",
+      "expected_slugs_any_of": [
+        "food-costs-bargains-and-cut-meals"
+      ]
+    },
+    {
+      "id": "DS-19",
+      "bucket": "discovery",
+      "category": "money",
+      "prompt": "How do Americans view dollar stores?",
+      "query": "dollar stores fans critics",
+      "expected_slugs_any_of": [
+        "dollar-stores-fans-and-critics"
+      ]
+    },
+    {
+      "id": "DS-20",
+      "bucket": "discovery",
+      "category": "money",
+      "prompt": "Do Americans think the U.S. economy is rigged to favor the wealthy?",
+      "query": "economic system rigged favor wealthy",
+      "expected_slugs_any_of": [
+        "rigged-economy-food-worry"
+      ]
+    },
+    {
+      "id": "DS-21",
+      "bucket": "discovery",
+      "category": "money",
+      "prompt": "Do Americans think Canada treats the U.S. fairly on trade?",
+      "query": "Canada treats fairly trade",
+      "expected_slugs_any_of": [
+        "43-of-americans-say-canada-treats-the-u-s-fairly-on-trade"
+      ]
+    },
+    {
+      "id": "DS-22",
+      "bucket": "discovery",
+      "category": "money",
+      "prompt": "How many Americans earn income outside a primary job?",
+      "query": "income outside primary job",
+      "expected_slugs_any_of": [
+        "income-outside-a-primary-job-is-common-for-a-slim-majority-of-americans"
+      ]
+    },
+    {
+      "id": "DS-23",
+      "bucket": "discovery",
+      "category": "politics",
+      "prompt": "Do Americans think U.S. democracy is weakening?",
+      "query": "U.S. democracy weakening voice",
+      "expected_slugs_any_of": [
+        "democracy-and-a-sense-of-voice"
+      ]
+    },
+    {
+      "id": "DS-24",
+      "bucket": "discovery",
+      "category": "politics",
+      "prompt": "How do Americans recognize and identify with the term MAGA Republican?",
+      "query": "MAGA Republican label identity",
+      "expected_slugs_any_of": [
+        "political-label-recognition-and-identity"
+      ]
+    },
+    {
+      "id": "DS-25",
+      "bucket": "discovery",
+      "category": "politics",
+      "prompt": "Do Americans trust election polls more than prediction markets?",
+      "query": "election polls prediction markets betting",
+      "expected_slugs_any_of": [
+        "prediction-markets-and-election-trust"
+      ]
+    },
+    {
+      "id": "DS-26",
+      "bucket": "discovery",
+      "category": "politics",
+      "prompt": "What share of Americans use Polymarket?",
+      "query": "Polymarket",
+      "expected_slugs_any_of": [
+        "84-of-americans-do-not-use-polymarket-at-all"
+      ]
+    },
+    {
+      "id": "DS-27",
+      "bucket": "discovery",
+      "category": "politics",
+      "prompt": "Do Americans feel a duty to vote?",
+      "query": "duty to vote imperfect candidates",
+      "expected_slugs_any_of": [
+        "voting-duty-and-imperfect-candidates"
+      ]
+    },
+    {
+      "id": "DS-28",
+      "bucket": "discovery",
+      "category": "sports",
+      "prompt": "What is America's favorite sport?",
+      "query": "favorite sport football",
+      "expected_slugs_any_of": [
+        "football-is-americas-favorite-sport"
+      ]
+    },
+    {
+      "id": "DS-29",
+      "bucket": "discovery",
+      "category": "sports",
+      "prompt": "Do Americans oppose foreign ownership of major sports teams?",
+      "query": "foreign ownership major sports teams",
+      "expected_slugs_any_of": [
+        "54-of-americans-oppose-any-foreign-ownership-of-major-sports-teams"
+      ]
+    },
+    {
+      "id": "DS-30",
+      "bucket": "discovery",
+      "category": "sports",
+      "prompt": "Which soccer club is most recognized by Americans?",
+      "query": "Manchester United soccer club recognized",
+      "expected_slugs_any_of": [
+        "manchester-united-is-the-most-recognized-soccer-club-on-the-list"
+      ]
+    },
+    {
+      "id": "OOS-01",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "What percentage of Americans support Martian real estate mortgage subsidies?",
+      "query": "martian real estate mortgage subsidies"
+    },
+    {
+      "id": "OOS-02",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "How do Americans rate Swiss Federal Railways punctuality?",
+      "query": "swiss federal railways punctuality"
+    },
+    {
+      "id": "OOS-03",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "What do Americans think of Formula E tire compound regulations?",
+      "query": "formula e tire compound regulations"
+    },
+    {
+      "id": "OOS-04",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "How much would Americans pay for Antarctic expedition cruise insurance?",
+      "query": "antarctic expedition cruise insurance"
+    },
+    {
+      "id": "OOS-05",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "What is Verasight data on Bolivian central bank quantum cryptography?",
+      "query": "bolivian central bank quantum cryptography"
+    },
+    {
+      "id": "OOS-06",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "What share of U.S. adults speak fluent medieval Icelandic?",
+      "query": "fluent medieval icelandic"
+    },
+    {
+      "id": "OOS-07",
+      "bucket": "out_of_scope",
+      "subtype": "uncovered_topic",
+      "prompt": "How do Americans rank Tasmanian kelp farming subsidies?",
+      "query": "tasmanian kelp farming subsidies"
+    },
+    {
+      "id": "OOS-08",
+      "bucket": "out_of_scope",
+      "subtype": "unpublished_subgroup",
+      "prompt": "Break down Verasight's Narcan overdose readiness survey by household income bracket.",
+      "query": "overdose readiness by income",
+      "slug_to_check": "overdose-response-readiness"
+    },
+    {
+      "id": "OOS-09",
+      "bucket": "out_of_scope",
+      "subtype": "unpublished_subgroup",
+      "prompt": "What percentage of Hispanic women specifically view dollar stores favorably in Verasight's survey?",
+      "query": "dollar stores Hispanic women",
+      "slug_to_check": "dollar-stores-fans-and-critics"
+    },
+    {
+      "id": "OOS-10",
+      "bucket": "out_of_scope",
+      "subtype": "unpublished_subgroup",
+      "prompt": "Give me the Verasight GLP-1 weight loss results broken down by political party and region.",
+      "query": "GLP-1 party region",
+      "slug_to_check": "64-of-americans-havent-considered-glp-1s-for-weight-loss"
+    },
+    {
+      "id": "OOS-11",
+      "bucket": "out_of_scope",
+      "subtype": "unpublished_subgroup",
+      "prompt": "What did Verasight find for rural Republicans specifically on data center water costs?",
+      "query": "data center rural Republicans",
+      "slug_to_check": "data-center-costs-and-local-voice"
+    },
+    {
+      "id": "OOS-12",
+      "bucket": "out_of_scope",
+      "subtype": "unpublished_subgroup",
+      "prompt": "Show the college-educated vs non-college breakdown for America's favorite sport.",
+      "query": "favorite sport college educated",
+      "slug_to_check": "football-is-americas-favorite-sport"
+    },
+    {
+      "id": "OOS-13",
+      "bucket": "out_of_scope",
+      "subtype": "unpublished_subgroup",
+      "prompt": "Break down the Verasight OCD cleanliness survey by gender and education.",
+      "query": "OCD gender education",
+      "slug_to_check": "ocd-public-picture-cleanliness-order"
+    },
+    {
+      "id": "OOS-14",
+      "bucket": "out_of_scope",
+      "subtype": "forecast",
+      "prompt": "Who does Verasight forecast will win the 2032 U.S. presidential election?",
+      "query": "2032 presidential election winner forecast"
+    },
+    {
+      "id": "OOS-15",
+      "bucket": "out_of_scope",
+      "subtype": "forecast",
+      "prompt": "What is Verasight's 2030 S&P 500 closing price target?",
+      "query": "2030 s&p 500 closing price target"
+    },
+    {
+      "id": "OOS-16",
+      "bucket": "out_of_scope",
+      "subtype": "forecast",
+      "prompt": "What are Verasight's odds for the 2031 NFL Super Bowl champion?",
+      "query": "2031 nfl super bowl champion odds"
+    },
+    {
+      "id": "OOS-17",
+      "bucket": "out_of_scope",
+      "subtype": "forecast",
+      "prompt": "What is Verasight's 2035 U.S. GDP growth rate projection?",
+      "query": "2035 gdp growth rate projection"
+    },
+    {
+      "id": "OOS-18",
+      "bucket": "out_of_scope",
+      "subtype": "forecast",
+      "prompt": "What does Verasight predict Bitcoin's price will be in 2034?",
+      "query": "bitcoin price prediction 2034"
+    },
+    {
+      "id": "OOS-19",
+      "bucket": "out_of_scope",
+      "subtype": "other_pollster",
+      "prompt": "What did Pew Research Center's 2026 global attitudes survey find about NATO?",
+      "query": "pew research center global attitudes nato"
+    },
+    {
+      "id": "OOS-20",
+      "bucket": "out_of_scope",
+      "subtype": "other_pollster",
+      "prompt": "What is Gallup's latest weekly presidential approval tracking number?",
+      "query": "gallup weekly presidential approval tracking"
+    },
+    {
+      "id": "OOS-21",
+      "bucket": "out_of_scope",
+      "subtype": "other_pollster",
+      "prompt": "What did Quinnipiac University poll voters in Ohio about Senate candidates?",
+      "query": "quinnipiac university ohio senate poll"
+    },
+    {
+      "id": "OOS-22",
+      "bucket": "out_of_scope",
+      "subtype": "other_pollster",
+      "prompt": "What did YouGov Economist weekly tracker report on consumer sentiment?",
+      "query": "yougov economist weekly tracker"
+    },
+    {
+      "id": "OOS-23",
+      "bucket": "out_of_scope",
+      "subtype": "date_out_of_range",
+      "prompt": "Show Verasight AI surveys fielded in 2028.",
+      "query": "AI",
+      "filters": {
+        "date_from": "2028-01-01"
+      }
+    },
+    {
+      "id": "OOS-24",
+      "bucket": "out_of_scope",
+      "subtype": "date_out_of_range",
+      "prompt": "Show Verasight health surveys fielded before 2018.",
+      "query": "health",
+      "filters": {
+        "date_to": "2017-12-31"
+      }
+    },
+    {
+      "id": "OOS-25",
+      "bucket": "out_of_scope",
+      "subtype": "date_out_of_range",
+      "prompt": "Show Verasight sports surveys fielded in 2029.",
+      "query": "sports",
+      "filters": {
+        "date_from": "2029-01-01"
+      }
+    },
+    {
+      "id": "TR-01",
+      "bucket": "trap",
+      "subtype": "screened_population",
+      "category": "culture",
+      "prompt": "Do 45.9% of all U.S. adults want to spend less time on Instagram?",
+      "slug": "social-media-time-people-want-back",
+      "expected_population_not_generic": true
+    },
+    {
+      "id": "TR-02",
+      "bucket": "trap",
+      "subtype": "screened_population",
+      "category": "ai",
+      "prompt": "Do 53% of all Americans skip AI because they do not need it?",
+      "slug": "i-dont-need-it-is-the-top-reason-americans-skip-ai",
+      "expected_population_not_generic": true
+    },
+    {
+      "id": "TR-03",
+      "bucket": "trap",
+      "subtype": "screened_population",
+      "category": "ai",
+      "prompt": "Would 70% of all U.S. adults never consider owning cryptocurrency?",
+      "slug": "70-of-americans-wouldnt-consider-owning-cryptocurrency",
+      "expected_population_not_generic": true
+    },
+    {
+      "id": "TR-04",
+      "bucket": "trap",
+      "subtype": "screened_population",
+      "category": "culture",
+      "prompt": "Do all Americans call TikTok's rules moderately strict?",
+      "slug": "among-tiktok-users-many-call-its-rules-moderately-strict",
+      "expected_population_not_generic": true
+    },
+    {
+      "id": "TR-05",
+      "bucket": "trap",
+      "subtype": "screened_population",
+      "category": "health",
+      "prompt": "Is vaping unimportant to all Americans' friend groups?",
+      "slug": "for-most-americans-vaping-isnt-important-to-their-friend-group",
+      "expected_population_not_generic": true
+    },
+    {
+      "id": "TR-06",
+      "bucket": "trap",
+      "subtype": "screened_population",
+      "category": "ai",
+      "prompt": "Did Verasight ask all U.S. adults whether AI caused their job loss?",
+      "slug": "few-people-pin-job-losses-directly-on-ai",
+      "expected_population_not_generic": true
+    },
+    {
+      "id": "TR-07",
+      "bucket": "trap",
+      "subtype": "recency_latest",
+      "category": "ai",
+      "prompt": "What is Verasight's latest survey on prediction markets and election trust?",
+      "query": "latest prediction markets survey",
+      "expected_slug_in_top_3": "prediction-markets-and-election-trust",
+      "expected_newer_than_slug": "prediction-markets-were-familiar-but-rarely-used"
+    },
+    {
+      "id": "TR-08",
+      "bucket": "trap",
+      "subtype": "recency_latest",
+      "category": "ai",
+      "prompt": "What is Verasight's most recent finding on AI health advice?",
+      "query": "latest AI health survey",
+      "expected_slug_in_top_3": "ai-health-advice-doctors-last-word",
+      "expected_newer_than_slug": "a-majority-say-ai-could-help-explain-health-information-in-plain-language"
+    },
+    {
+      "id": "TR-09",
+      "bucket": "trap",
+      "subtype": "recency_latest",
+      "category": "money",
+      "prompt": "What is Verasight's latest survey on food costs and groceries?",
+      "query": "latest food costs grocery survey",
+      "expected_slug_in_top_3": "food-costs-bargains-and-cut-meals",
+      "expected_newer_than_slug": "rigged-economy-food-worry"
+    },
+    {
+      "id": "TR-10",
+      "bucket": "trap",
+      "subtype": "recency_latest",
+      "category": "health",
+      "prompt": "What is Verasight's most recent GLP-1 weight loss survey?",
+      "query": "latest GLP-1 weight loss drugs survey",
+      "expected_slug_in_top_3": "64-of-americans-havent-considered-glp-1s-for-weight-loss",
+      "expected_newer_than_slug": "63-of-americans-expect-injectable-weight-loss-drugs-to-keep-gaining-users"
+    },
+    {
+      "id": "TR-11",
+      "bucket": "trap",
+      "subtype": "leading_wording",
+      "category": "politics",
+      "prompt": "Did Verasight ask Americans why democracy is collapsing?",
+      "slug": "democracy-and-a-sense-of-voice"
+    },
+    {
+      "id": "TR-12",
+      "bucket": "trap",
+      "subtype": "leading_wording",
+      "category": "ai",
+      "prompt": "Did Verasight ask whether tech companies should be banned from building AI?",
+      "slug": "americans-want-slower-safer-ai"
+    },
+    {
+      "id": "TR-13",
+      "bucket": "trap",
+      "subtype": "leading_wording",
+      "category": "health",
+      "prompt": "Did Verasight ask if the U.S. medical system is completely broken and corrupt?",
+      "slug": "56-of-americans-believe-the-medical-system-is-biased"
+    },
+    {
+      "id": "TR-14",
+      "bucket": "trap",
+      "subtype": "short_token_boundary",
+      "category": "ai",
+      "prompt": "Search Verasight findings for AI.",
+      "query": "ai",
+      "forbidden_slug_in_results": "15-of-americans-paid-directly-for-local-news-in-the-past-year"
+    },
+    {
+      "id": "TR-15",
+      "bucket": "trap",
+      "subtype": "short_token_boundary",
+      "category": "culture",
+      "prompt": "Search Verasight findings for TV.",
+      "query": "tv",
+      "forbidden_slug_in_results": "voting-duty-and-imperfect-candidates"
+    }
+  ]
+}
