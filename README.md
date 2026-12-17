@@ -24,9 +24,11 @@ npm install
 npm run dev          # start local HTTP server on PORT (default 3080)
 npm test             # run unit and HTTP server tests (offline-safe)
 npm run test:live    # run live contract tests against data.verasight.io and verasight.io/docs
-npm run eval         # run 120-prompt deterministic citation and ranking evaluation
-npm run typecheck    # run TypeScript type checking
-npm run build        # compile to dist/
+npm run eval           # run 120-prompt deterministic citation and ranking evaluation
+npm run verify:live    # run end-to-end HTTPS regression against deployed URL (default staging)
+npm run package:plugin # lint OpenAI/Anthropic directory policy and build dist/verasight-plugin.zip
+npm run typecheck      # run TypeScript type checking
+npm run build          # compile to dist/
 ```
 
 ## Endpoints

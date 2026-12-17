@@ -118,6 +118,12 @@ const META_QUERY_TERMS = new Set([
   "newest",
   "current",
   "new",
+  "trend",
+  "change",
+  "compare",
+  "comparison",
+  "history",
+  "historical",
 ]);
 
 const RECENCY_PATTERN =
@@ -149,24 +155,37 @@ function normalizeToken(raw: string): string {
 const PHRASE_EXPANSIONS: ReadonlyArray<{
   pattern: RegExp;
   addTerms: string[];
+  dropTerms?: string[];
 }> = [
-  { pattern: /\bcost of living\b/i, addTerms: ["rising", "price", "inflation"] },
+  { pattern: /\bcost of living\b/i, addTerms: ["rising", "price", "inflation"], dropTerms: ["living"] },
   { pattern: /\belectric vehicles?\b/i, addTerms: ["ev"] },
   { pattern: /\b(ozempic|wegovy)\b/i, addTerms: ["glp-1", "glp"] },
   { pattern: /\bnarcan\b/i, addTerms: ["naloxone"] },
   { pattern: /\bnaloxone\b/i, addTerms: ["narcan"] },
+  { pattern: /\bgun control\b/i, addTerms: ["gun", "firearm"], dropTerms: ["control"] },
+  { pattern: /\bhousing affordability\b/i, addTerms: ["affordable", "afford", "housing"], dropTerms: ["affordability"] },
+  { pattern: /\bcollege worth\b/i, addTerms: ["college", "degree"], dropTerms: ["worth"] },
+  { pattern: /\bcrypto\b/i, addTerms: ["cryptocurrency"] },
 ];
 
-function expandDomainTerms(rawQuery: string, baseTerms: string[]): string[] {
-  const expanded = new Set(baseTerms);
+function expandDomainTerms(
+  rawQuery: string,
+  baseTerms: string[],
+): { terms: string[]; expanded: boolean } {
+  const result = new Set(baseTerms);
+  let expanded = false;
   for (const rule of PHRASE_EXPANSIONS) {
     if (rule.pattern.test(rawQuery)) {
+      expanded = true;
+      for (const d of rule.dropTerms ?? []) {
+        result.delete(d);
+      }
       for (const t of rule.addTerms) {
-        expanded.add(t);
+        result.add(t);
       }
     }
   }
-  return [...expanded];
+  return { terms: [...result], expanded };
 }
 
 export function tokenize(text: string): string[] {
@@ -393,13 +412,17 @@ export function createFindingsIndex(manifest: ParsedManifest): FindingsIndex {
     const limit = Math.max(1, Math.min(10, input.limit ?? 5));
     const rawQuery = input.query.trim();
     const recencyBoostApplied = RECENCY_PATTERN.test(rawQuery);
-    const allQueryTokens = [...new Set(tokenize(rawQuery))];
+    const rawQueryClean = rawQuery.replace(/\bover time\b/gi, " ");
+    const allQueryTokens = [...new Set(tokenize(rawQueryClean))];
 
     // Separate substantive content terms from generic survey/recency meta terms
     const baseSubstantiveTerms = allQueryTokens.filter(
       (t) => !META_QUERY_TERMS.has(t),
     );
-    const substantiveTerms = expandDomainTerms(rawQuery, baseSubstantiveTerms);
+    const { terms: substantiveTerms, expanded: wasExpanded } = expandDomainTerms(
+      rawQueryClean,
+      baseSubstantiveTerms,
+    );
     const scoringTerms =
       substantiveTerms.length > 0 ? substantiveTerms : allQueryTokens;
     const baseTermCount =
@@ -498,21 +521,37 @@ export function createFindingsIndex(manifest: ParsedManifest): FindingsIndex {
         continue;
       }
 
-      // Coverage weighting: require meaningful overlap on multi-term queries (stricter when unseen terms appear)
+      // Coverage weighting: require meaningful overlap on multi-term queries
       const idfCoverage = totalIdfSum > 0 ? matchedIdfSum / totalIdfSum : 0;
       const minCoverage = unseenTermCount > 0 ? 0.55 : 0.34;
-      if (baseTermCount >= 3 && idfCoverage < minCoverage) {
+      if (!wasExpanded && baseTermCount >= 3 && idfCoverage < minCoverage) {
         continue;
       }
-      // On 2-term queries (e.g. "gun control"), reject documents matching only the lower-IDF generic term
-      if (
+      // On unexpanded 2-term queries (e.g. "world cup", "egg prices", "remote work"), require both terms to match
+      if (!wasExpanded && baseTermCount === 2 && matchedSubstantive < 2) {
+        continue;
+      }
+      // On large corpora, if an unexpanded 2-term query uses two high-frequency generic words (e.g. "work from home"),
+      // require the phrase or substantive bigram to appear rather than distant incidental co-occurrence
+      const bothHighFreq =
+        N >= 50 &&
         baseTermCount === 2 &&
-        matchedSubstantive === 1 &&
-        idfCoverage < 0.52
+        scoringTerms.every((t) => (df.get(t) ?? 0) / N >= 0.025);
+      if (
+        !wasExpanded &&
+        bothHighFreq &&
+        matchedSubstantive === 2 &&
+        !hasPhraseBoundaryMatch(doc.fields.title.lower, cleanPhrase) &&
+        !hasPhraseBoundaryMatch(doc.fields.question.lower, cleanPhrase) &&
+        !hasPhraseBoundaryMatch(doc.fields.dek.lower, cleanPhrase) &&
+        !hasPhraseBoundaryMatch(doc.fields.body.lower, cleanPhrase) &&
+        !hasPhraseBoundaryMatch(doc.fields.title.lower, substantivePhrase) &&
+        !hasPhraseBoundaryMatch(doc.fields.question.lower, substantivePhrase) &&
+        !hasPhraseBoundaryMatch(doc.fields.dek.lower, substantivePhrase)
       ) {
         continue;
       }
-      if (unseenTermCount > 0 && matchedSubstantive < 2 && baseTermCount >= 2) {
+      if (!wasExpanded && unseenTermCount > 0 && matchedSubstantive < 2 && baseTermCount >= 2) {
         continue;
       }
 

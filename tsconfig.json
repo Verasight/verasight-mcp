@@ -15,6 +15,6 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src/**/*.ts", "api/**/*.ts", "evals/**/*.ts", "tests/**/*.ts"],
+  "include": ["src/**/*.ts", "api/**/*.ts", "evals/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
