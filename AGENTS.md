@@ -12,6 +12,7 @@ Verasight (client engagement through Wave in Progress). GitHub target: `waveinpr
 
 - `AGENTS.md` (and `CLAUDE.md` symlink): project rules, routing, and boundaries.
 - `README.md`: repository overview, commands, and PR workflow.
+- `CONTRIBUTING.md`: first steps, starter work queue, PR bar, and QA issue format for collaborators and their agents.
 - `docs/PHASE-1-STATUS.md`: tracked Phase 1 plan, ship bar, and done vs. remaining checklist.
 - `workspace/` (optional, local-only, ignored via `.git/info/exclude` and `.vercelignore`): local operator notes when present on disk (`README.md`, `PROJECT.md`, `plans/`). Not committed or required on fresh clones.
 - Live public data source: `https://data.verasight.io/structured-output.json` and `https://data.verasight.io/search-index.json` (plus `https://www.verasight.io/docs/llms-full.txt`).
@@ -21,7 +22,7 @@ Verasight (client engagement through Wave in Progress). GitHub target: `waveinpr
 
 ## Project rules
 
-- **Startup:** Read this file, `README.md`, `docs/PHASE-1-STATUS.md`, and `workspace/PROJECT.md` (if present locally), then run `git status` and `git worktree list` before editing. Leave uncommitted work you did not make alone.
+- **Startup:** Read this file, `README.md`, `CONTRIBUTING.md`, `docs/PHASE-1-STATUS.md`, and `workspace/PROJECT.md` (if present locally), then run `git status` and `git worktree list` before editing. Leave uncommitted work you did not make alone.
 - **Public-only data boundary:** This repository and server may read only published, audited public artifacts (`data.verasight.io` and `verasight.io/docs`). Never copy confidential `data/raw/`, `data/processed/`, or unapproved `data/canonical/` files from `proj-vera-data-library` into this repo.
 - **Citation fidelity:** Every finding response must preserve verbatim question wording, exact weighted shares, screened population, field dates, base `n`, margin of error, and canonical `data.verasight.io` URLs. Decline cleanly when the library has no data on a topic, date range, forecast, or unpublished subgroup.
 - **No tracking or ads in tool responses:** Omit internal trace, session, and request IDs from tool payloads; keep tool descriptions and outputs strictly factual (OpenAI and Anthropic directory policies).

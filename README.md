@@ -10,6 +10,7 @@ Phase 1 delivers a stateless, no-auth (`type: "none"`) remote MCP server that le
 - **Health endpoint:** `https://verasight-mcp.vercel.app/health`
 - **How to connect in Claude, ChatGPT, or Cursor:** [plugin/connector-setup.md](plugin/connector-setup.md)
 - **Phase 1 plan and checklist (done vs. remaining):** [docs/PHASE-1-STATUS.md](docs/PHASE-1-STATUS.md)
+- **Collaborator onboarding and submission workflow:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Live client QA checklist:** [evals/d7-client-checklist.md](evals/d7-client-checklist.md)
 
 ## Repository layout
