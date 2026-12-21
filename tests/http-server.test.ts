@@ -196,6 +196,7 @@ describe("HTTP MCP server", () => {
     expect(initJson.result.serverInfo.title).toBe("Verasight Data Library");
     expect(initJson.result.serverInfo.websiteUrl).toBe("https://data.verasight.io");
     expect(initJson.result.serverInfo.icons?.length).toBeGreaterThanOrEqual(1);
+    expect(initJson.result.serverInfo.icons?.[0]?.src).toMatch(/\.png$/);
     expect(initJson.result.instructions).toContain("data.verasight.io");
     expect(initJson.result.instructions).not.toMatch(/\bpricing\b/i);
 
@@ -237,6 +238,7 @@ describe("HTTP MCP server", () => {
     for (const tool of listJson.result.tools) {
       expect(tool.name.length).toBeLessThanOrEqual(64);
       expect(tool.title).toBeTruthy();
+      expect(tool.title).not.toMatch(/verasight/i);
       expect(JSON.stringify(tool)).not.toMatch(/\bpricing\b/i);
       expect(tool.annotations).toEqual({
         readOnlyHint: true,

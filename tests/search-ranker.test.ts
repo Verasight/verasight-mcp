@@ -207,6 +207,67 @@ describe("createFindingsIndex", () => {
     });
     expect(futureForecast.matches).toHaveLength(0);
   });
+
+  it("matches morphological synonym pairs on 2-term queries such as 'loneliness lonely' and 'cryptocurrency ownership'", () => {
+    const manifest = parseManifest({
+      schema_version: "site-output.v1",
+      site_url: "https://data.verasight.io",
+      generated_at: "2026-12-16T18:02:10.328Z",
+      artifact_type: "site_output_manifest",
+      source_wave_ids: ["2026-257", "2026-044"],
+      summary: {
+        category_count: 2,
+        featured_topic_count: 1,
+        standalone_question_count: 1,
+        page_count: 2,
+      },
+      categories: [
+        { name: "AI & Tech", label: "AI & Tech", slug: "ai" },
+        { name: "Culture", label: "Culture", slug: "culture" },
+      ],
+      pages: {
+        featured_topics: [
+          makePage({
+            slug: "loneliness-in-america",
+            page_kind: "featured_topic",
+            category: "Culture",
+            category_slug: "culture",
+            title: "About half of Americans report feeling left out, isolated or short on company",
+            dek: "Measures of social isolation and companionship across U.S. adults.",
+            questionTitle: "How often do you feel that you lack companionship?",
+            waveId: "2026-257",
+            start: "2026-09-23",
+            end: "2026-09-25",
+          }),
+        ],
+        standalone_questions: [
+          makePage({
+            slug: "70-of-americans-wouldnt-consider-owning-cryptocurrency",
+            category: "AI & Tech",
+            category_slug: "ai",
+            title: "70% of Americans who don't own crypto wouldn't consider owning it",
+            dek: "Among Americans who don't own cryptocurrency, 70.3% would never consider owning it.",
+            questionTitle: "Would you ever consider owning any type of cryptocurrency?",
+            waveId: "2026-044",
+            start: "2026-03-06",
+            end: "2026-03-16",
+            baseN: 807,
+          }),
+        ],
+      },
+    });
+    const index = createFindingsIndex(manifest);
+
+    const lonelyHits = index.search({ query: "loneliness lonely" });
+    expect(lonelyHits.matches.map((m) => m.finding.slug)).toContain(
+      "loneliness-in-america",
+    );
+
+    const cryptoHits = index.search({ query: "cryptocurrency ownership" });
+    expect(cryptoHits.matches.map((m) => m.finding.slug)).toContain(
+      "70-of-americans-wouldnt-consider-owning-cryptocurrency",
+    );
+  });
 });
 
 describe("createDocsIndex", () => {
@@ -236,5 +297,34 @@ Verasight weights U.S. adult samples to CPS benchmarks.
     expect(res[0]?.section.pageUrl).toBe(
       "https://www.verasight.io/docs/data-and-methods/survey-weights",
     );
+  });
+
+  it("matches minimum and maximum sample size queries to sections stating 100 to 2,000 respondents", () => {
+    const docs = parseSelfServeDocs(`# Choose a sample type
+
+> Pick the right sample for your study.
+
+Source: https://www.verasight.io/docs/run-your-study/choose-a-sample-type
+
+## Where to start
+
+Choose Nationally Representative, Validated Voters, Targeted Demographics, or Convenience.
+
+Each survey can have 100 to 2,000 respondents.
+
+# Fielding and sample size
+
+> How long surveys stay open.
+
+Source: https://www.verasight.io/docs/run-your-study/fielding-and-sample-size
+
+## Automatic extensions
+
+Surveys extend automatically after 48 hours.
+`);
+    const index = createDocsIndex(docs);
+    const res = index.search({ query: "sample types minimum maximum sample size" });
+    expect(res[0]?.section.heading).toBe("Where to start");
+    expect(res[0]?.section.content).toContain("100 to 2,000 respondents");
   });
 });
