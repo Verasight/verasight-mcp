@@ -8,8 +8,9 @@ Phase 1 delivers a stateless, no-auth (`type: "none"`) remote MCP server that le
 
 - **Staging MCP endpoint:** `https://verasight-mcp.vercel.app/mcp`
 - **Health endpoint:** `https://verasight-mcp.vercel.app/health`
-- **How to connect in Claude, ChatGPT, or Cursor:** [plugin/connector-setup.md](plugin/connector-setup.md)
+- **How to connect and example prompts (Claude, ChatGPT, Cursor):** [docs/install-and-prompts.md](docs/install-and-prompts.md) (staging setup sheet: [plugin/connector-setup.md](plugin/connector-setup.md))
 - **Phase 1 plan and checklist (done vs. remaining):** [docs/PHASE-1-STATUS.md](docs/PHASE-1-STATUS.md)
+- **Launch, review, and operations docs:** [docs/product-page-copy.md](docs/product-page-copy.md), [docs/openai-walkthrough-script.md](docs/openai-walkthrough-script.md), [docs/operations-runbook.md](docs/operations-runbook.md), [docs/researcher-spot-check.md](docs/researcher-spot-check.md)
 - **Collaborator onboarding and submission workflow:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Live client QA checklist:** [evals/d7-client-checklist.md](evals/d7-client-checklist.md)
 

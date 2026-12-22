@@ -27,21 +27,20 @@ Phase 1 is ready for directory submission when every check below holds:
 - [x] **Search ranker (`src/search/ranker.ts`):** Weighted-field BM25 across title/slug, verbatim question wording, dek, option labels, and body; strict word boundaries (`ai` never matches `said`/`paid`); explicit year-mismatch filter; exponential recency decay for `latest`/`recent` queries; 2-term full-match and high-frequency phrase guards; narrow domain equivalences.
 - [x] **Four read-only MCP tools (`src/tools/`):** `search_findings`, `get_finding`, `list_topics_and_waves`, and `search_self_serve_docs` with explicit read-only annotations, official Verasight icons/metadata, and policy-clean descriptions.
 - [x] **Stateless Streamable HTTP transport (`src/http/`, `api/`):** Compatible with `2025-11-25` and `2026-07-28` MCP clients, `GET /mcp` 405, `DELETE /mcp` 200, 64 KB body cap, security headers, per-IP rate limiting (120 req/min), `/health`, `/.well-known/openai-apps-challenge`, and privacy-safe aggregate logging.
-- [x] **Automated verification:** 19/19 unit/HTTP/policy tests (`npm test`), 2/2 live contract tests (`npm run test:live`), **120/120** golden eval (`npm run eval`), and **9/9** live HTTPS regression (`npm run verify:live`).
+- [x] **Automated verification:** 22/22 unit/HTTP/policy tests (`npm test`), 2/2 live contract tests (`npm run test:live`), **120/120** golden eval (`npm run eval`), and **9/9** live HTTPS regression (`npm run verify:live`).
 - [x] **Staging deployment:** Live on Vercel staging at `https://verasight-mcp.vercel.app/mcp` (auto-deploys from `main`).
 - [x] **Plugin packaging and directory drafts:** Automated policy linter (`src/plugin/policy-lint.ts`), `npm run package:plugin` ZIP builder, [plugin/SKILL.md](../plugin/SKILL.md), [plugin/connector-setup.md](../plugin/connector-setup.md), and [plugin/directory-drafts.md](../plugin/directory-drafts.md).
-- [x] **Initial live custom connector testing:** Connected staging URL in Claude and ChatGPT Desktop; verified initial batch of checks in [evals/d7-client-checklist.md](../evals/d7-client-checklist.md).
+- [x] **Live custom connector QA (29/30 complete) and PR #1 fixes:** Completed 15/15 Claude and 14/14 ChatGPT Desktop prompts in [evals/d7-client-checklist.md](../evals/d7-client-checklist.md) (#30 mobile MCP invocation waits on OpenAI Plugin Directory approval) and shipped all 6 live-QA fixes in PR #1 (`d202a9a`).
+- [x] **Launch and handoff docs drafted:**
+  - [docs/product-page-copy.md](product-page-copy.md): draft `verasight.io` product page copy (public Data Library scope)
+  - [docs/install-and-prompts.md](install-and-prompts.md): user install and example-prompt guide (Claude, ChatGPT, Cursor)
+  - [docs/openai-walkthrough-script.md](openai-walkthrough-script.md): 90-to-120-second walkthrough script for OpenAI Plugin Directory review
+  - [docs/operations-runbook.md](operations-runbook.md): production cutover, wave refresh, upkeep checks, and privacy-safe log drain runbook
 
 ### Remaining (unblocked)
 
-- [ ] **Finish live in-client QA:** Run the remaining unchecked prompts in [evals/d7-client-checklist.md](../evals/d7-client-checklist.md) across Claude and ChatGPT Desktop (including re-checking ChatGPT prompt #16 for zero redundant web searches and tightening any paraphrasing edge cases in `SKILL.md` / tool instructions).
-- [ ] **Expand edge-case evals (as needed):** Turn any failure or phrasing drift discovered during live testing into permanent cases in [evals/golden-120.json](../evals/golden-120.json) or unit tests.
-- [ ] **Compile 20-answer researcher spot-check batch:** Package 20 verified live answers (10 Claude + 10 ChatGPT) into one clean review document for Verasight researchers to verify editorial framing, screened populations, and refusals.
-- [ ] **Draft launch and handoff docs:**
-  - `verasight.io` product/landing page copy
-  - User install and example-prompt tutorial (ChatGPT, Claude, Cursor)
-  - Short walkthrough demo script for OpenAI Plugin Directory review
-  - Operations and upkeep runbook (monthly `npm run verify:live`, Vercel log drain / Axiom setup, adding new waves)
+- [ ] **Post-deploy 5-prompt re-check:** Refresh connector tools and re-verify `#8` and `#15` on Claude plus `#16`, `#25`, `#29`, and the PNG icon on ChatGPT against staging (`https://verasight-mcp.vercel.app/mcp`).
+- [ ] **Finalize 20-answer researcher spot-check packet:** [docs/researcher-spot-check.md](researcher-spot-check.md) holds 18/20 verbatim live answers; drop in recaptures for `#8` and `#25` after the post-deploy re-check and send for Verasight researcher review.
 
 ### Blocked on Verasight admin (production and submissions)
 
