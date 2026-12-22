@@ -166,6 +166,9 @@ const PHRASE_EXPANSIONS: ReadonlyArray<{
   { pattern: /\bhousing affordability\b/i, addTerms: ["affordable", "afford", "housing"], dropTerms: ["affordability"] },
   { pattern: /\bcollege worth\b/i, addTerms: ["college", "degree"], dropTerms: ["worth"] },
   { pattern: /\bcrypto\b/i, addTerms: ["cryptocurrency"] },
+  { pattern: /\bcryptocurrenc(?:y|ies)\b/i, addTerms: ["crypto"] },
+  { pattern: /\b(?:loneliness|lonely)\b/i, addTerms: ["loneliness", "lonely"] },
+  { pattern: /\b(?:ownership|owning)\b/i, addTerms: ["ownership", "owning", "own"] },
 ];
 
 function expandDomainTerms(
@@ -659,7 +662,21 @@ export function createDocsIndex(docs: ParsedSelfServeDocs): DocsIndex {
 
   function search(input: { query: string; limit?: number }): DocsSearchMatch[] {
     const limit = Math.max(1, Math.min(10, input.limit ?? 5));
-    const terms = [...new Set(tokenize(input.query))];
+    const baseTerms = tokenize(input.query);
+    const wantsSampleSizeBounds =
+      /\b(?:minimum|min|maximum|max|limit|limits|range|how many)\b/i.test(
+        input.query,
+      ) &&
+      /\b(?:sample|size|respondent|respondents|survey|study|order)\b/i.test(
+        input.query,
+      );
+    const terms = [
+      ...new Set(
+        wantsSampleSizeBounds
+          ? [...baseTerms, "100", "000", "respondent"]
+          : baseTerms,
+      ),
+    ];
     if (terms.length === 0) return [];
 
     const results: DocsSearchMatch[] = [];

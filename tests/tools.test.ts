@@ -181,6 +181,9 @@ describe("MCP tool handlers", () => {
       expect(found.source_questions[0]?.question_wording).toBe(
         "Overall, would you like to spend more time or less time on each of these? Item: Instagram",
       );
+      expect(found.source_questions[0]?.full_question_prompt).toBe(
+        "Overall, would you like to spend more time or less time on each of these? Item: Instagram",
+      );
       expect(found.source_questions[0]?.options[0]?.weighted_share_percent).toBe(
         "46.2%",
       );
@@ -216,5 +219,109 @@ describe("MCP tool handlers", () => {
       "https://www.verasight.io/docs/run-your-study/pricing-and-payment",
     );
     expect(res.matches[0]?.excerpt).toContain("$2.50");
+  });
+
+  it("includes question lead-in context in full_question_prompt and preserves long docs sections up to 3200 chars", () => {
+    const manifest = parseManifest({
+      schema_version: "site-output.v1",
+      site_url: "https://data.verasight.io",
+      generated_at: "2026-12-16T18:02:10.328Z",
+      artifact_type: "site_output_manifest",
+      source_wave_ids: ["2026-273"],
+      summary: {
+        category_count: 1,
+        featured_topic_count: 0,
+        standalone_question_count: 1,
+        page_count: 1,
+      },
+      categories: [{ name: "Health", label: "Health", slug: "health" }],
+      pages: {
+        featured_topics: [],
+        standalone_questions: [
+          {
+            page_kind: "standalone_question",
+            template: "question_readout",
+            slug: "overdose-check",
+            route: "/health/overdose-check",
+            url: "https://data.verasight.io/health/overdose-check/",
+            markdown_url: "https://data.verasight.io/health/overdose-check/index.html.md",
+            category: "Health",
+            category_label: "Health",
+            category_slug: "health",
+            title: "Overdose response readiness",
+            dek: "Weighted shares for overdose response.",
+            summary: ["Weighted shares."],
+            tags: {
+              page_kind: "standalone_question",
+              template: "question_readout",
+              category: "Health",
+              category_label: "Health",
+              category_slug: "health",
+              url_slug: "overdose-check",
+              source_wave_ids: ["2026-273"],
+              question_count: 1,
+              evidence_count: 1,
+            },
+            source_question_ids: ["2026-273_q75"],
+            source_questions: [
+              {
+                question_id: "2026-273_q75",
+                source_wave_id: "2026-273",
+                source_question_id: "2026-273_q75",
+                title: "What would you do?",
+                context: "Naloxone (Narcan) can reverse an opioid overdose.",
+                canonical_url: "https://reports.verasight.io/r/apha-2026#q-75",
+                source_status: "linked",
+                methodology: {
+                  field_dates: { start: "2026-11-23", end: "2026-12-02" },
+                  base_n: 1000,
+                  margin_of_error: "+/- 3.3%",
+                },
+                options: [{ label: "Call 911", weighted_share: 0.824, unweighted_n: 824 }],
+              },
+            ],
+            source_links: [],
+            media_coverage: [],
+            citation_source_question_id: "2026-273_q75",
+            data_blocks: [],
+            sections: [],
+          },
+        ],
+      },
+    });
+    const padding = "Qualtrics merge guidance details. ".repeat(35);
+    const docs = parseSelfServeDocs(`# Your data file
+
+> Merging exports.
+
+Source: https://www.verasight.io/docs/data-and-methods/your-data-file
+
+## Remove duplicate and incomplete responses
+
+${padding}
+
+Skip the two extra Qualtrics header rows and read vsid as text (col_character()).
+`);
+    const snapshot: DataSnapshot = {
+      manifest,
+      docs,
+      findingsIndex: createFindingsIndex(manifest),
+      docsIndex: createDocsIndex(docs),
+      loadedAt: Date.now(),
+    };
+
+    const found = handleGetFinding(snapshot, { slug: "overdose-check" });
+    expect(found.found).toBe(true);
+    if (found.found) {
+      expect(found.source_questions[0]?.full_question_prompt).toBe(
+        "Naloxone (Narcan) can reverse an opioid overdose. What would you do?",
+      );
+    }
+
+    const docRes = handleSearchSelfServeDocs(snapshot, {
+      query: "Qualtrics merge vsid duplicate",
+    });
+    expect(docRes.matches[0]?.excerpt).toContain("Skip the two extra Qualtrics header rows");
+    expect(docRes.matches[0]?.excerpt).toContain("col_character()");
   });
 });

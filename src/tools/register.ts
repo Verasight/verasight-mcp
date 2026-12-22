@@ -18,11 +18,11 @@ export const SERVER_INSTRUCTIONS = [
   "You are connected to Verasight's public, read-only Data Library (data.verasight.io) and Self-Serve documentation (verasight.io/docs).",
   "Follow these citation and accuracy rules on every answer:",
   "1. Call search_findings first to locate published pages, then call get_finding on the relevant slug before quoting exact percentages or question wording. get_finding returns the complete verified data from the canonical data.verasight.io page; do not run a follow-up web search to re-verify pages already returned by get_finding.",
-  "2. Quote survey question wording verbatim when referencing a question.",
+  "2. Quote survey question wording verbatim from full_question_prompt (which includes any required lead-in context shown to respondents alongside question_wording).",
   "3. Always state the exact weighted share, screened population (for example, U.S. adults vs. weekly Instagram users or non-crypto owners), field dates, sample size (n), and margin of error (+/- X%).",
-  "4. Always include the canonical data.verasight.io URL (and the source report URL when linked).",
+  "4. Always include the canonical data.verasight.io URL (from url) in every finding answer, even when the user did not explicitly ask for a link, and include source_report_url when present.",
   "5. Decline clearly when the Data Library has no published data on a topic, date range, forecast, outside pollster, or unpublished demographic subgroup. Never extrapolate, interpolate, or invent subgroup crosstabs that are not returned in the tool output.",
-  "6. For questions about Verasight methodology, sample types, weighting, data files, or Self-Serve study documentation, use search_self_serve_docs and cite the canonical verasight.io/docs URL.",
+  "6. For questions about Verasight methodology, sample types, weighting, data files, or Self-Serve study documentation, use search_self_serve_docs and always include the canonical verasight.io/docs URL in your answer.",
 ].join("\n");
 
 const READ_ONLY_ANNOTATIONS = {
@@ -46,11 +46,6 @@ export function createVerasightMcpServer(
       websiteUrl: "https://data.verasight.io",
       icons: [
         {
-          src: "https://data.verasight.io/favicon.svg",
-          mimeType: "image/svg+xml",
-          sizes: ["any"],
-        },
-        {
           src: "https://data.verasight.io/icon-192.png",
           mimeType: "image/png",
           sizes: ["192x192"],
@@ -59,6 +54,11 @@ export function createVerasightMcpServer(
           src: "https://data.verasight.io/icon-512.png",
           mimeType: "image/png",
           sizes: ["512x512"],
+        },
+        {
+          src: "https://data.verasight.io/favicon.svg",
+          mimeType: "image/svg+xml",
+          sizes: ["any"],
         },
       ],
     },
@@ -117,7 +117,7 @@ export function createVerasightMcpServer(
   server.registerTool(
     "search_findings",
     {
-      title: "Search Verasight Data Library Findings",
+      title: "Search Survey Findings",
       description:
         "Search published Verasight survey findings across featured topics and standalone questions. Returns ranked matches with slug, field dates, screened population, base n, margin of error, topline preview, and canonical data.verasight.io URL. Follow up with get_finding for verbatim question wording and full weighted shares.",
       inputSchema: {
@@ -168,9 +168,9 @@ export function createVerasightMcpServer(
   server.registerTool(
     "get_finding",
     {
-      title: "Get Verasight Finding Details",
+      title: "Get Finding Details",
       description:
-        "Retrieve full verified survey details for a published Verasight Data Library page by slug, source question_id, or canonical data.verasight.io URL. Returns verbatim question wording, exact weighted shares, unweighted counts, screened population, field dates, base n, margin of error, source report link, published crosstabs when available, and a ready-to-use citation.",
+        "Retrieve full verified survey details for a published Verasight Data Library page by slug, source question_id, or canonical data.verasight.io URL. Returns verbatim full_question_prompt (lead-in context plus question_wording), exact weighted shares, unweighted counts, screened population, field dates, base n, margin of error, source report link, published crosstabs when available, and a ready-to-use citation. Always include the returned canonical data.verasight.io URL in your answer.",
       inputSchema: {
         slug: z
           .string()
@@ -196,7 +196,7 @@ export function createVerasightMcpServer(
   server.registerTool(
     "list_topics_and_waves",
     {
-      title: "List Verasight Topics and Survey Waves",
+      title: "List Topics and Survey Waves",
       description:
         "List available Verasight Data Library categories, recent survey waves with field dates and page counts, and recent featured topic pages. Use this to see what recent surveys Verasight has published.",
       inputSchema: {
@@ -229,9 +229,9 @@ export function createVerasightMcpServer(
   server.registerTool(
     "search_self_serve_docs",
     {
-      title: "Search Verasight Self-Serve Documentation",
+      title: "Search Self-Serve Documentation",
       description:
-        "Search Verasight Self-Serve documentation (verasight.io/docs) for methodology, sample types, respondent verification, survey weighting, data file format, and study setup instructions. Returns factual excerpts and canonical documentation URLs.",
+        "Search Verasight Self-Serve documentation (verasight.io/docs) for methodology, sample types, sample size limits, respondent verification, survey weighting, data file format, and study setup instructions. Returns factual excerpts and canonical documentation URLs. Always include the returned verasight.io/docs URL in your answer.",
       inputSchema: {
         query: z
           .string()

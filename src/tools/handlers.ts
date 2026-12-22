@@ -56,6 +56,7 @@ export interface GetFindingQuestionOutput {
   source_wave_id: string;
   question_wording: string;
   context: string | null;
+  full_question_prompt: string;
   field_dates: { start: string; end: string };
   base_n: number;
   margin_of_error: string;
@@ -239,6 +240,9 @@ export function handleGetFinding(
       source_wave_id: sq.source_wave_id,
       question_wording: sq.title,
       context: sq.context ?? null,
+      full_question_prompt: sq.context
+        ? `${sq.context.trim()} ${sq.title}`
+        : sq.title,
       field_dates: sq.methodology.field_dates,
       base_n: sq.methodology.base_n,
       margin_of_error: sq.methodology.margin_of_error,
@@ -386,7 +390,7 @@ export function handleListTopicsAndWaves(
   };
 }
 
-function makeExcerpt(content: string, maxChars = 700): string {
+function makeExcerpt(content: string, maxChars = 3200): string {
   const cleaned = content.replace(/\n{3,}/g, "\n\n").trim();
   if (cleaned.length <= maxChars) return cleaned;
   return `${cleaned.slice(0, maxChars).trimEnd()}...`;
