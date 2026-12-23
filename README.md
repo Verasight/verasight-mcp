@@ -39,6 +39,7 @@ This server gives AI assistants (Claude, ChatGPT, Cursor, and any Streamable HTT
 | `api/` | Vercel serverless entrypoints (`api/mcp.ts`, `api/health.ts`, `api/openai-challenge.ts`, `api/index.ts`). |
 | `evals/` | 120-prompt golden evaluation suite (`evals/golden-120.json`), deterministic grader (`evals/run-eval.ts`), and live client QA checklist. |
 | `plugin/` | Companion ChatGPT/Claude plugin manifest (`plugin.json`), skill instructions (`SKILL.md`), staging quick sheet, and directory listing drafts. |
+| `server.json` | Official MCP Registry (`registry.modelcontextprotocol.io`) remote server manifest for `mcp-publisher`. |
 | `scripts/` | Plugin ZIP packager (`package-plugin.ts`) and live HTTPS regression checker (`verify-deployed.ts`). |
 | `tests/` | Unit tests, HTTP transport and landing page tests, policy lint tests, and live contract tests (`tests/live-contract.test.ts`). |
 | `docs/` | Tracked Phase 1 status, setup guides, walkthrough script, researcher spot-check, and operations runbook. |

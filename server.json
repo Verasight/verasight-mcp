@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Verasight/verasight-mcp",
+  "title": "Verasight Data Library",
+  "description": "Read-only access to published Verasight U.S. survey findings and Self-Serve methodology docs.",
+  "version": "0.1.0",
+  "websiteUrl": "https://mcp.data.verasight.io",
+  "repository": {
+    "url": "https://github.com/Verasight/verasight-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://data.verasight.io/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://data.verasight.io/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.data.verasight.io/mcp"
+    }
+  ]
+}
