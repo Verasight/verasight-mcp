@@ -1,15 +1,15 @@
 # Directory Listing Drafts
 
-Draft listing metadata, form answers, tool annotations, release notes, and review test cases for the Claude Connector Directory and OpenAI Plugin Directory. Do not submit until `https://mcp.verasight.io/mcp` and `https://data.verasight.io/mcp` are live and verified.
+Draft listing metadata, form answers, tool annotations, release notes, and review test cases for the Claude Connector Directory and OpenAI Plugin Directory. Do not submit until `https://mcp.data.verasight.io` (landing/docs page) and `https://mcp.data.verasight.io/mcp` (MCP endpoint) are live and verified.
 
 Policy guardrail: keep all directory copy and tool descriptions strictly factual with no pricing, subscription, or paid-data pitches. Keep paid-data notes on Verasight's own site only.
 
 ## Shared URLs and assets
 
-- **Production endpoint URL:** `https://mcp.verasight.io/mcp` (staging: `https://verasight-mcp.vercel.app/mcp`)
+- **Production endpoint URL:** `https://mcp.data.verasight.io/mcp` (staging: `https://verasight-mcp.vercel.app/mcp`)
 - **Auth type:** None (`type: "none"`, public read-only)
 - **Website URL:** `https://data.verasight.io`
-- **Public MCP docs URL (target on `data.verasight.io`):** `https://data.verasight.io/mcp` (publish [docs/install-and-prompts.md](../docs/install-and-prompts.md) and [docs/product-page-copy.md](../docs/product-page-copy.md) before submission)
+- **Public MCP docs / landing page URL:** `https://mcp.data.verasight.io` (served from `public/index.html` with power-user install steps, one-click actions, demo slot, and support contact)
 - **Privacy Policy URL (verified HTTP 200):** `https://www.verasight.io/privacy`
 - **Terms of Service URL (verified HTTP 200):** `https://www.verasight.io/terms`
 - **Support URL / contact (verified HTTP 200):** `https://www.verasight.io/docs/help/faq` / `research@verasight.io`
@@ -28,7 +28,7 @@ Policy guardrail: keep all directory copy and tool descriptions strictly factual
 
 - **Categories:** Research & Data, News & Reference
 - **Use cases:** Journalists, analysts, researchers, and general users looking up verified U.S. public opinion survey findings with verbatim question wording, exact weighted shares, screened populations, margins of error, and canonical links, plus teams referencing Verasight Self-Serve survey weighting and methodology docs.
-- **How people connect:** Add as a remote Streamable HTTP MCP connector at `https://mcp.verasight.io/mcp` with no authentication (`type: "none"`). No API key, login, or Verasight account is required.
+- **How people connect:** Add as a remote Streamable HTTP MCP connector at `https://mcp.data.verasight.io/mcp` with no authentication (`type: "none"`). No API key, login, or Verasight account is required.
 - **Data handling:** Read-only access to two public feeds (`data.verasight.io/structured-output.json` and `verasight.io/docs/llms-full.txt`). No private client surveys, researcher accounts, or respondent microdata are connected. Aggregate runtime logs record only `tool`, `status`, `latency_ms`, `empty_result`, and `client_family`; zero user queries, IP addresses, or PII are stored.
 
 ### Example prompts
@@ -46,9 +46,9 @@ Policy guardrail: keep all directory copy and tool descriptions strictly factual
   `Verified U.S. survey library`
 - **Description:**
   `Search published Verasight U.S. public opinion surveys from data.verasight.io and Verasight Self-Serve methodology documentation from verasight.io/docs. Returns verbatim question wording, exact weighted shares, screened populations, field dates, sample sizes, margins of error, and canonical links.`
-- **Domain proof endpoint:** `https://mcp.verasight.io/.well-known/openai-apps-challenge` (reads `OPENAI_APPS_CHALLENGE_TOKEN`)
+- **Domain proof endpoint:** `https://mcp.data.verasight.io/.well-known/openai-apps-challenge` (reads `OPENAI_APPS_CHALLENGE_TOKEN`)
 - **Plugin ZIP:** `dist/verasight-plugin.zip` (built via `npm run package:plugin`)
-- **Walkthrough video script:** [docs/openai-walkthrough-script.md](../docs/openai-walkthrough-script.md) (record 90 to 120 seconds against `https://mcp.verasight.io/mcp`)
+- **Walkthrough video script:** [docs/openai-walkthrough-script.md](../docs/openai-walkthrough-script.md) (record 90 to 120 seconds against `https://mcp.data.verasight.io/mcp`)
 
 ### Release notes (`v0.1.0`)
 

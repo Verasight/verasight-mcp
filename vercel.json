@@ -3,27 +3,30 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.ts": {
-      "maxDuration": 10,
-      "memory": 256
+      "maxDuration": 10
     },
     "api/mcp.ts": {
-      "maxDuration": 30,
-      "memory": 1024
+      "maxDuration": 30
     },
     "api/health.ts": {
-      "maxDuration": 30,
-      "memory": 1024
+      "maxDuration": 30
     },
     "api/openai-challenge.ts": {
-      "maxDuration": 10,
-      "memory": 256
+      "maxDuration": 10
     }
   },
-  "rewrites": [
+  "headers": [
     {
-      "source": "/",
-      "destination": "/api/index"
-    },
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
     {
       "source": "/mcp",
       "destination": "/api/mcp"

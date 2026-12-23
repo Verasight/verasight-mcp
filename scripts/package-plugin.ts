@@ -17,7 +17,7 @@ async function getRegisteredTools(): Promise<ToolMetadataItem[]> {
   });
   const handler = createHttpHandler({ store });
   const res = await handler(
-    new Request("https://mcp.verasight.io/mcp", {
+    new Request("https://mcp.data.verasight.io/mcp", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

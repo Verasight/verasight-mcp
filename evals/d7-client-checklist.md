@@ -1,6 +1,6 @@
 # D7 Live Client Verification Checklist (Claude & ChatGPT)
 
-Run against the live HTTPS MCP endpoint (`https://verasight-mcp.vercel.app/mcp` on staging; `https://mcp.verasight.io/mcp` before final directory submission).
+Run against the live HTTPS MCP endpoint (`https://verasight-mcp.vercel.app/mcp` on staging; `https://mcp.data.verasight.io/mcp` before final directory submission).
 
 ## Grading criteria per prompt
 

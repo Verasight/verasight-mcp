@@ -6,15 +6,15 @@ Once connected, your AI client can find and cite source-linked U.S. public opini
 
 ## Endpoint and authentication
 
-- MCP URL: `https://mcp.verasight.io/mcp`
-- Health check: `https://mcp.verasight.io/health`
+- MCP URL: `https://mcp.data.verasight.io/mcp`
+- Health check: `https://mcp.data.verasight.io/health`
 - Transport: Streamable HTTP, stateless.
 - Authentication: `type: "none"`. There is no API key and no OAuth step.
 - Access: read-only. All four tools only read published content.
 
 If a connection fails, open the health check URL in a browser to confirm the server is reachable.
 
-> **Pre-launch staging note:** Until `https://mcp.verasight.io/mcp` is live, use the staging URL `https://verasight-mcp.vercel.app/mcp` (health check: `https://verasight-mcp.vercel.app/health`) wherever the production URL appears in this guide.
+> **Pre-launch staging note:** Until `https://mcp.data.verasight.io/mcp` is live, use the staging URL `https://verasight-mcp.vercel.app/mcp` (health check: `https://verasight-mcp.vercel.app/health`) wherever the production URL appears in this guide.
 
 ## Connect in Claude (web and desktop)
 
@@ -29,7 +29,7 @@ If a connection fails, open the health check URL in a browser to confirm the ser
 1. Open Claude's connector settings.
 2. Choose the option to add a custom connector.
 3. Enter the name `Verasight Data Library`.
-4. Enter the MCP URL: `https://mcp.verasight.io/mcp`.
+4. Enter the MCP URL: `https://mcp.data.verasight.io/mcp`.
 5. Leave any authentication or OAuth fields empty and save the connector.
 6. In a new chat, confirm the connector is enabled.
 
@@ -40,7 +40,7 @@ Menu labels can vary by Claude version and plan. The same connector settings app
 Run one command in your terminal:
 
 ```bash
-claude mcp add --transport http verasight-data-library https://mcp.verasight.io/mcp
+claude mcp add --transport http verasight-data-library https://mcp.data.verasight.io/mcp
 ```
 
 Run `claude mcp list` to confirm the server is connected.
@@ -59,7 +59,7 @@ Custom MCP connectors in ChatGPT require Developer Mode. Menu labels can vary by
 1. Open ChatGPT settings and turn on Developer Mode.
 2. In the connector settings, choose the option to create a custom MCP connector.
 3. Enter the name `Verasight Data Library`.
-4. Enter the MCP URL: `https://mcp.verasight.io/mcp`.
+4. Enter the MCP URL: `https://mcp.data.verasight.io/mcp`.
 5. Set authentication to none and create the connector.
 6. In a new chat, confirm the connector is available, then send your prompt.
 
@@ -71,7 +71,7 @@ Add the server to `.cursor/mcp.json` in your project:
 {
   "mcpServers": {
     "verasight-data-library": {
-      "url": "https://mcp.verasight.io/mcp"
+      "url": "https://mcp.data.verasight.io/mcp"
     }
   }
 }

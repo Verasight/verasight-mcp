@@ -2,7 +2,7 @@
 
 For full client setup instructions and example prompts, use the single source of truth: [docs/install-and-prompts.md](../docs/install-and-prompts.md).
 
-Use these staging values for internal QA before `https://mcp.verasight.io/mcp` goes live:
+Use these staging values for internal QA before `https://mcp.data.verasight.io/mcp` goes live:
 
 - **Staging MCP URL:** `https://verasight-mcp.vercel.app/mcp`
 - **Health check:** `https://verasight-mcp.vercel.app/health`

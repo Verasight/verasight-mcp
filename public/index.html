@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verasight Data Library MCP</title>
+  <meta name="description" content="Public, read-only MCP server for Verasight's published U.S. survey findings (data.verasight.io) and Self-Serve documentation (verasight.io/docs). No login required.">
+  <link rel="canonical" href="https://mcp.data.verasight.io/">
+
+  <!-- Open Graph / Social Share (design polish queued for og-image.png and icon-512.png) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Verasight Data Library MCP">
+  <meta property="og:title" content="Verasight Data Library MCP">
+  <meta property="og:description" content="Connect Claude, ChatGPT, or Cursor to Verasight's published U.S. survey research with verbatim question wording, exact weighted shares, and canonical links.">
+  <meta property="og:url" content="https://mcp.data.verasight.io/">
+  <meta property="og:image" content="https://data.verasight.io/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verasight Data Library MCP">
+  <meta name="twitter:description" content="Public, read-only MCP server for Verasight's published U.S. survey research and Self-Serve methodology docs.">
+  <meta name="twitter:image" content="https://data.verasight.io/icon-512.png">
+
+  <link rel="icon" type="image/svg+xml" href="https://data.verasight.io/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="https://data.verasight.io/icon-512.png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebAPI",
+      "name": "Verasight Data Library MCP",
+      "description": "Public, read-only Streamable HTTP Model Context Protocol server for published U.S. survey findings on data.verasight.io and Self-Serve documentation on verasight.io/docs.",
+      "url": "https://mcp.data.verasight.io/",
+      "documentation": "https://mcp.data.verasight.io/#connect",
+      "provider": {
+        "@type": "Organization",
+        "name": "Verasight",
+        "url": "https://www.verasight.io",
+        "email": "research@verasight.io"
+      }
+    }
+  </script>
+</head>
+<body data-wave-signature="built by a wave in progress. waves don't die.">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="https://data.verasight.io/icon-512.png" alt="Verasight" width="24" height="24">
+        <span>Verasight Data Library MCP</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#connect">Install</a>
+        <a href="#tools">Tools</a>
+        <a href="#scope">Scope</a>
+        <a href="https://data.verasight.io" target="_blank" rel="noopener noreferrer">Data Library</a>
+        <a href="https://github.com/waveinprogress/verasight-mcp" data-slot="github-repo-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- FABLE SLOT: Hero & quick actions -->
+    <section class="hero" id="top" data-slot="hero">
+      <div class="status-row" data-slot="live-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="live-status-text">Public read-only MCP &middot; No account or API key required</span>
+      </div>
+
+      <h1>Search and cite Verasight public survey research in your AI assistant</h1>
+      <p class="lead">
+        Connect Claude, ChatGPT, or Cursor directly to Verasight's published Data Library
+        (<a href="https://data.verasight.io" target="_blank" rel="noopener noreferrer">data.verasight.io</a>)
+        and public Self-Serve methodology docs
+        (<a href="https://www.verasight.io/docs" target="_blank" rel="noopener noreferrer">verasight.io/docs</a>).
+        Every finding returns verbatim question wording, exact weighted shares, screened populations,
+        field dates, sample size, margin of error, and canonical links.
+      </p>
+
+      <div class="endpoint-bar" data-slot="endpoint-bar">
+        <div class="endpoint-meta">
+          <span class="label">MCP server URL</span>
+          <code id="mcp-endpoint-url">https://mcp.data.verasight.io/mcp</code>
+        </div>
+        <button type="button" class="btn btn-primary" data-copy-target="mcp-endpoint-url" data-copy-label="Copy MCP URL">
+          Copy MCP URL
+        </button>
+      </div>
+
+      <div class="quick-actions" data-slot="one-click-actions">
+        <a
+          class="btn btn-secondary"
+          href="https://claude.ai/settings/connectors"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-copy-and-open="https://mcp.data.verasight.io/mcp"
+          data-client-hint="MCP URL copied. In Claude, click Add custom connector and paste it."
+        >
+          Open in Claude
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://chatgpt.com/#settings/Connectors"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-copy-and-open="https://mcp.data.verasight.io/mcp"
+          data-client-hint="MCP URL copied. In ChatGPT, turn on Developer Mode, create a custom MCP connector, and paste it."
+        >
+          Open in ChatGPT
+        </a>
+        <a
+          class="btn btn-secondary"
+          id="cursor-deeplink"
+          href="cursor://anysphere.cursor-deeplink/mcp/install?name=verasight-data-library&config=eyJ1cmwiOiJodHRwczovL21jcC5kYXRhLnZlcmFzaWdodC5pby9tY3AifQ=="
+        >
+          One-click install in Cursor
+        </a>
+      </div>
+
+      <p class="action-feedback" id="action-feedback" role="status" aria-live="polite"></p>
+
+      <p class="early-access-note">
+        Direct connection is live now for power users ahead of official Claude Connector Directory and OpenAI Plugin Directory listings.
+      </p>
+
+      <dl class="stats-grid" data-slot="live-stats">
+        <div class="stat-card">
+          <dt>Published findings</dt>
+          <dd id="stat-pages">1,534+</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Survey waves</dt>
+          <dd id="stat-waves">39</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Self-Serve docs</dt>
+          <dd id="stat-docs">16</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Feed refresh</dt>
+          <dd>15 min</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- FABLE SLOT: Power-user install instructions -->
+    <section class="section" id="connect" data-slot="install-steps">
+      <div class="section-header">
+        <h2>Power-user install steps</h2>
+        <p>Use the remote Streamable HTTP URL <code>https://mcp.data.verasight.io/mcp</code> with authentication set to none.</p>
+      </div>
+
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="AI client setup">
+          <button type="button" role="tab" id="tab-claude" aria-selected="true" aria-controls="panel-claude">Claude</button>
+          <button type="button" role="tab" id="tab-chatgpt" aria-selected="false" aria-controls="panel-chatgpt">ChatGPT</button>
+          <button type="button" role="tab" id="tab-cursor" aria-selected="false" aria-controls="panel-cursor">Cursor &amp; CLI</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+          <h3>Claude (web and desktop)</h3>
+          <ol>
+            <li>Open <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener noreferrer">claude.ai/settings/connectors</a> (or Settings &gt; Connectors in Claude Desktop).</li>
+            <li>Select <strong>Add custom connector</strong>.</li>
+            <li>Name it <code>Verasight Data Library</code> and enter <code>https://mcp.data.verasight.io/mcp</code>.</li>
+            <li>Leave OAuth / authentication fields blank, save, and enable it in a new chat.</li>
+          </ol>
+
+          <h3>Claude Code</h3>
+          <div class="code-block">
+            <pre><code id="cmd-claude-code">claude mcp add --transport http verasight-data-library https://mcp.data.verasight.io/mcp</code></pre>
+            <button type="button" class="btn btn-small" data-copy-target="cmd-claude-code" data-copy-label="Copy">Copy</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt" hidden>
+          <h3>ChatGPT (Developer Mode custom connector)</h3>
+          <ol>
+            <li>Open <a href="https://chatgpt.com/#settings/Connectors" target="_blank" rel="noopener noreferrer">ChatGPT Connector settings</a> and turn on <strong>Developer Mode</strong>.</li>
+            <li>Click <strong>Create</strong> to add a custom MCP connector.</li>
+            <li>Name it <code>Verasight Data Library</code>, paste <code>https://mcp.data.verasight.io/mcp</code>, and set authentication to <strong>No authentication</strong>.</li>
+            <li>Save, select the connector in a new chat, and ask a survey question.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden>
+          <h3>Cursor</h3>
+          <p>
+            Click <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=verasight-data-library&config=eyJ1cmwiOiJodHRwczovL21jcC5kYXRhLnZlcmFzaWdodC5pby9tY3AifQ==">One-click install in Cursor</a>,
+            or add this entry to <code>.cursor/mcp.json</code>:
+          </p>
+          <div class="code-block">
+            <pre><code id="cmd-cursor-json">{
+  "mcpServers": {
+    "verasight-data-library": {
+      "url": "https://mcp.data.verasight.io/mcp"
+    }
+  }
+}</code></pre>
+            <button type="button" class="btn btn-small" data-copy-target="cmd-cursor-json" data-copy-label="Copy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FABLE SLOT: Demo video placeholder (operator-owned asset pending recording on live URL) -->
+    <section class="section" id="demo" data-slot="demo-video">
+      <div class="section-header">
+        <h2>Walkthrough demo</h2>
+        <p>Short walkthrough showing direct citation lookup, screened-population checks, methodology docs, and out-of-scope refusals.</p>
+      </div>
+      <div class="video-placeholder" aria-label="Demo video slot">
+        <div class="video-placeholder-inner">
+          <span class="badge">Demo video slot</span>
+          <p>Recording against <code>https://mcp.data.verasight.io/mcp</code> once DNS is live.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FABLE SLOT: Tools & example prompts -->
+    <section class="section" id="tools" data-slot="tools-and-prompts">
+      <div class="section-header">
+        <h2>Four read-only tools</h2>
+        <p>Every tool reads Verasight's two fixed public feeds only (<code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>openWorldHint: false</code>).</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-head">
+            <h3><code>search_findings</code></h3>
+            <span class="badge">Read-only</span>
+          </div>
+          <p>Searches published Data Library findings by keyword, category, field date, and page kind across 6 categories: AI &amp; Tech, Culture, Health, Money, Politics, and Sports.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h3><code>get_finding</code></h3>
+            <span class="badge">Read-only</span>
+          </div>
+          <p>Returns verbatim question wording, exact weighted shares, unweighted counts, screened population, field dates, base n, margin of error, canonical URL, and source report link.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h3><code>list_topics_and_waves</code></h3>
+            <span class="badge">Read-only</span>
+          </div>
+          <p>Lists available categories, recent survey waves with field dates and counts, and recent featured topic pages.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h3><code>search_self_serve_docs</code></h3>
+            <span class="badge">Read-only</span>
+          </div>
+          <p>Searches public Self-Serve reference docs on sample types, weighting, respondent verification, data files, and methodology.</p>
+        </article>
+      </div>
+
+      <div class="prompts-block" data-slot="example-prompts">
+        <h3>Prompts to try</h3>
+        <ul class="prompt-list">
+          <li>
+            <span id="prompt-1">What share of U.S. adults used generative AI for health information in the past 12 months according to Verasight? Include verbatim question wording, sample details, and the canonical link.</span>
+            <button type="button" class="btn btn-small" data-copy-target="prompt-1" data-copy-label="Copy">Copy</button>
+          </li>
+          <li>
+            <span id="prompt-2">According to Verasight, do 45.9% of all U.S. adults want to spend less time on Instagram? State exactly who was asked.</span>
+            <button type="button" class="btn btn-small" data-copy-target="prompt-2" data-copy-label="Copy">Copy</button>
+          </li>
+          <li>
+            <span id="prompt-3">What is Verasight's latest survey on whether Americans trust polls or prediction markets to call elections?</span>
+            <button type="button" class="btn btn-small" data-copy-target="prompt-3" data-copy-label="Copy">Copy</button>
+          </li>
+          <li>
+            <span id="prompt-4">How does Verasight weight Self-Serve U.S. adult survey samples? Link the docs page.</span>
+            <button type="button" class="btn btn-small" data-copy-target="prompt-4" data-copy-label="Copy">Copy</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FABLE SLOT: Scope, custom research note (kept here on Verasight's page, out of listings), and trust/verification -->
+    <section class="section" id="scope" data-slot="scope-and-trust">
+      <div class="two-col">
+        <div class="panel">
+          <h2>What this server does not connect to</h2>
+          <ul>
+            <li>Private client surveys or custom research deliverables.</li>
+            <li>Verasight researcher accounts or study management.</li>
+            <li>Raw respondent microdata, internal survey files, or unpublished crosstabs.</li>
+            <li>Self-Serve study design, quoting, ordering, or launching (docs lookup only).</li>
+          </ul>
+          <p class="custom-research-note">
+            Need custom polling, private crosstabs, or paid data access? Visit the
+            <a href="https://app.verasight.io/researcher" target="_blank" rel="noopener noreferrer">Verasight researcher dashboard</a>
+            or email <a href="mailto:research@verasight.io">research@verasight.io</a>.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>Transparency, privacy, and open source</h2>
+          <ul>
+            <li><strong>Public feeds only:</strong> Reads <code>data.verasight.io/structured-output.json</code> and <code>verasight.io/docs/llms-full.txt</code>.</li>
+            <li><strong>Privacy-safe logging:</strong> Records only tool name, status, latency, empty-result flag, and client family. Never logs user queries, IP addresses, or PII.</li>
+            <li><strong>Verified accuracy:</strong> Tested on a 120-prompt deterministic suite (0 untraceable numbers, 0 broken links, 100% verbatim question wording).</li>
+            <li><strong>Open source:</strong> Inspect the server code, search ranker, and test suite on <a href="https://github.com/waveinprogress/verasight-mcp" data-slot="github-repo-link" target="_blank" rel="noopener noreferrer">GitHub</a>, or check live <a href="/health">/health</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Verasight Data Library MCP</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://data.verasight.io" target="_blank" rel="noopener noreferrer">Data Library</a>
+        <a href="https://www.verasight.io/docs" target="_blank" rel="noopener noreferrer">Self-Serve Docs</a>
+        <a href="https://www.verasight.io/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <a href="https://www.verasight.io/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+        <a href="mailto:research@verasight.io">research@verasight.io</a>
+        <a href="/health">Health JSON</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "id": "verasight-data-library",
   "version": "0.1.0",
   "mcp_server": {
-    "url": "https://mcp.verasight.io/mcp",
+    "url": "https://mcp.data.verasight.io/mcp",
     "staging_url": "https://verasight-mcp.vercel.app/mcp",
     "transport": "streamable-http",
     "auth": {
@@ -18,7 +18,7 @@
   ],
   "links": {
     "website": "https://data.verasight.io",
-    "docs": "https://data.verasight.io/mcp",
+    "docs": "https://mcp.data.verasight.io",
     "privacy_policy": "https://www.verasight.io/privacy",
     "terms_of_service": "https://www.verasight.io/terms",
     "support": "https://www.verasight.io/docs/help/faq",

@@ -44,7 +44,7 @@ A healthy `GET /health` response is JSON with these 6 fields:
 
 | Environment | MCP URL | Health URL |
 | :- | :- | :- |
-| Production target | `https://mcp.verasight.io/mcp` | `https://mcp.verasight.io/health` |
+| Production target | `https://mcp.data.verasight.io/mcp` | `https://mcp.data.verasight.io/health` |
 | Staging | `https://verasight-mcp.vercel.app/mcp` | `https://verasight-mcp.vercel.app/health` |
 
 ### Upstream feeds
@@ -73,19 +73,19 @@ The server exposes 4 read-only tools: `search_findings`, `get_finding`, `list_to
 - Requests are rate limited per IP at 120 requests per minute. Requests over the limit return HTTP 429 with a `Retry-After` header.
 - Responses carry `X-Content-Type-Options: nosniff` and `Cache-Control: no-store`.
 
-## Production cutover checklist for mcp.verasight.io
+## Production cutover checklist for mcp.data.verasight.io
 
 Get explicit approval from the Verasight owner of the production Vercel team before you start. Complete the steps in order.
 
 1. **Confirm the release is green on staging.** Run `npm test`, then `npm run verify:live` with no argument. The second command runs the 9-check HTTPS regression against staging.
-2. **Add the domain.** In the Vercel project's domain settings, add `mcp.verasight.io`.
+2. **Add the domain.** In the Vercel project's domain settings, add `mcp.data.verasight.io`.
 3. **Create the DNS record.** In the `verasight.io` DNS zone, create the record that Vercel displays for the domain. Wait until Vercel reports the domain as valid and the certificate as issued.
 4. **Set the challenge token.** In the Vercel project's production environment variables, set `OPENAI_APPS_CHALLENGE_TOKEN` to the token OpenAI issued for domain verification.
 5. **Redeploy production.** Environment variable changes apply only to new deployments.
-6. **Check health.** Request `GET https://mcp.verasight.io/health`. Confirm that it returns HTTP 200 and that `wave_count`, `page_count`, and `generated_at` match the current upstream feed.
-7. **Check the domain proof.** Request `GET https://mcp.verasight.io/.well-known/openai-apps-challenge`. Confirm that it returns the token.
-8. **Run the production regression.** Run `npm run verify:live https://mcp.verasight.io`. All 9 checks must pass.
-9. **Rebuild the plugin package.** Run `npm run package:plugin`. This runs the directory policy lint and builds `dist/verasight-plugin.zip`. Confirm that the package points at `https://mcp.verasight.io/mcp` before any directory submission.
+6. **Check health.** Request `GET https://mcp.data.verasight.io/health`. Confirm that it returns HTTP 200 and that `wave_count`, `page_count`, and `generated_at` match the current upstream feed.
+7. **Check the domain proof.** Request `GET https://mcp.data.verasight.io/.well-known/openai-apps-challenge`. Confirm that it returns the token.
+8. **Run the production regression.** Run `npm run verify:live https://mcp.data.verasight.io`. All 9 checks must pass.
+9. **Rebuild the plugin package.** Run `npm run package:plugin`. This runs the directory policy lint and builds `dist/verasight-plugin.zip`. Confirm that the package points at `https://mcp.data.verasight.io/mcp` before any directory submission.
 
 Directory submissions to OpenAI or Anthropic are a separate, approved step. Do not submit as part of cutover.
 
@@ -96,7 +96,7 @@ New waves and documentation edits need no MCP redeploy. The server reads the liv
 ### Confirm that a new wave is live
 
 1. Wait 15 minutes after the wave deploys to `data.verasight.io`.
-2. Request `GET https://mcp.verasight.io/health`.
+2. Request `GET https://mcp.data.verasight.io/health`.
 3. Confirm that `wave_count` and `page_count` increased as expected and that `generated_at` matches the new feed build.
 4. Optionally, call `list_topics_and_waves` from an MCP client and confirm that the new wave appears with its field dates.
 
@@ -118,7 +118,7 @@ The recommended cadence is once a month, and again after any upstream schema cha
 
 | Command | What it checks | Pass bar |
 | :- | :- | :- |
-| `npm run verify:live https://mcp.verasight.io` | HTTPS regression against the production endpoint | All 9 checks pass |
+| `npm run verify:live https://mcp.data.verasight.io` | HTTPS regression against the production endpoint | All 9 checks pass |
 | `npm run test:live` | Live contract tests against `data.verasight.io/structured-output.json` | Field-for-field parity, and every URL returns HTTP 200 |
 | `npm run eval` | 120-prompt deterministic citation, ranking, trap, and refusal suite | 0 untraceable numbers, 0 broken links, 100% verbatim wording, at least 95% out-of-scope refusals, at least 90% discovery in the top 5 |
 | `npm run package:plugin` | Directory policy lint, then builds `dist/verasight-plugin.zip` | Lint passes and the zip builds |

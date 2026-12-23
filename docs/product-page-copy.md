@@ -1,6 +1,6 @@
 # Draft: Verasight Data Library MCP product page
 
-> Draft for Verasight review. Target public URL: `https://data.verasight.io/mcp` (hosted alongside the Data Library). Confirm that `https://mcp.verasight.io/mcp` is live before publishing.
+> Draft for Verasight review. Target public URL: `https://mcp.data.verasight.io` (root landing page served from `public/index.html` alongside the `/mcp` endpoint).
 
 ## Suggested page metadata
 
@@ -71,17 +71,17 @@ We weight results to U.S. adult population benchmarks such as the Census Bureau'
 Add the server as a remote MCP connector with this URL:
 
 ```
-https://mcp.verasight.io/mcp
+https://mcp.data.verasight.io/mcp
 ```
 
-Leave authentication empty. Setup differs by client, so follow the [install guide](https://data.verasight.io/mcp#connect) for the exact steps in Claude, ChatGPT, and Cursor.
+Leave authentication empty. Setup differs by client, so follow the [install guide](https://mcp.data.verasight.io/#connect) for the exact steps in Claude, ChatGPT, and Cursor.
 
 In Cursor, the MCP configuration entry looks like this:
 
 ```json
 {
   "mcpServers": {
-    "verasight-data-library": { "url": "https://mcp.verasight.io/mcp" }
+    "verasight-data-library": { "url": "https://mcp.data.verasight.io/mcp" }
   }
 }
 ```
@@ -90,4 +90,4 @@ Our server logs record only the tool name, status, latency, whether the result w
 
 ## Start with the install guide
 
-Follow the [install guide](https://data.verasight.io/mcp#connect), browse the published findings at [data.verasight.io](https://data.verasight.io), or email [research@verasight.io](mailto:research@verasight.io) with questions.
+Follow the [install guide](https://mcp.data.verasight.io/#connect), browse the published findings at [data.verasight.io](https://data.verasight.io), or email [research@verasight.io](mailto:research@verasight.io) with questions.

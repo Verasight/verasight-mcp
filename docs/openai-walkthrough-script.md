@@ -9,8 +9,8 @@ The connector requires no authentication. It does not connect to private client 
 Complete every item before you press record.
 
 - [ ] Open a clean ChatGPT window: new chat, no prior messages, no memory or custom instructions that could alter answers, no other connectors enabled.
-- [ ] Connect the production endpoint `https://mcp.verasight.io/mcp` and confirm `https://mcp.verasight.io/health` returns HTTP 200.
-- [ ] Run `npm run verify:live https://mcp.verasight.io` and confirm all 9 checks pass.
+- [ ] Connect the production endpoint `https://mcp.data.verasight.io/mcp` and confirm `https://mcp.data.verasight.io/health` returns HTTP 200.
+- [ ] Run `npm run verify:live https://mcp.data.verasight.io` and confirm all 9 checks pass.
 - [ ] Expand the tool activity panel so every tool call name is visible on screen.
 - [ ] Record at 1080p (1920 x 1080), browser zoom 110% to 125%, notifications off, bookmarks bar hidden.
 - [ ] Paste the eight prompts below into a notes file so you can paste each one without typing delay.
@@ -38,7 +38,7 @@ Each shot lists the on-screen action, the exact prompt, what must appear in the 
 
 ### Shot 1 (0:00-0:15): Connector settings and public Data Library scope
 
-**On screen:** ChatGPT connector settings for Verasight Data Library. Show the server URL `https://mcp.verasight.io/mcp`, authentication `none`, and the four tools listed.
+**On screen:** ChatGPT connector settings for Verasight Data Library. Show the server URL `https://mcp.data.verasight.io/mcp`, authentication `none`, and the four tools listed.
 
 **Must be visible:**
 
