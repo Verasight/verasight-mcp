@@ -122,7 +122,7 @@ function mcpPost(
   body: Record<string, unknown>,
   headers?: Record<string, string>,
 ): Request {
-  return new Request("https://mcp.verasight.io/mcp", {
+  return new Request("https://mcp.data.verasight.io/mcp", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -136,7 +136,7 @@ function mcpPost(
 describe("HTTP MCP server", () => {
   it("serves /health with manifest metadata and cache age", async () => {
     const handler = makeTestHandler();
-    const res = await handler(new Request("https://mcp.verasight.io/health"));
+    const res = await handler(new Request("https://mcp.data.verasight.io/health"));
     expect(res.status).toBe(200);
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     const json = (await res.json()) as Record<string, unknown>;
@@ -150,13 +150,13 @@ describe("HTTP MCP server", () => {
   it("serves /.well-known/openai-apps-challenge as plain text when configured, 404 otherwise", async () => {
     const unconfigured = makeTestHandler();
     const res404 = await unconfigured(
-      new Request("https://mcp.verasight.io/.well-known/openai-apps-challenge"),
+      new Request("https://mcp.data.verasight.io/.well-known/openai-apps-challenge"),
     );
     expect(res404.status).toBe(404);
 
     const configured = makeTestHandler({ challengeToken: "openai-proof-123" });
     const res200 = await configured(
-      new Request("https://mcp.verasight.io/.well-known/openai-apps-challenge"),
+      new Request("https://mcp.data.verasight.io/.well-known/openai-apps-challenge"),
     );
     expect(res200.status).toBe(200);
     expect(res200.headers.get("content-type")).toContain("text/plain");
@@ -277,25 +277,25 @@ describe("HTTP MCP server", () => {
     const handler = makeTestHandler({ rateLimitMax: 2 });
 
     const getRes = await handler(
-      new Request("https://mcp.verasight.io/mcp", { method: "GET" }),
+      new Request("https://mcp.data.verasight.io/mcp", { method: "GET" }),
     );
     expect(getRes.status).toBe(405);
 
     const delRes = await handler(
-      new Request("https://mcp.verasight.io/mcp", { method: "DELETE" }),
+      new Request("https://mcp.data.verasight.io/mcp", { method: "DELETE" }),
     );
     expect(delRes.status).toBe(200);
 
     // Third request from same IP hits rate limit
     const thirdRes = await handler(
-      new Request("https://mcp.verasight.io/mcp", { method: "DELETE" }),
+      new Request("https://mcp.data.verasight.io/mcp", { method: "DELETE" }),
     );
     expect(thirdRes.status).toBe(429);
 
     // Oversized POST body rejected with 413
     const fresh = makeTestHandler();
     const bigRes = await fresh(
-      new Request("https://mcp.verasight.io/mcp", {
+      new Request("https://mcp.data.verasight.io/mcp", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -306,5 +306,47 @@ describe("HTTP MCP server", () => {
     );
     expect(bigRes.status).toBe(413);
     expect(bigRes.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("serves HTML landing page and static assets at / and JSON metadata when Accept is application/json", async () => {
+    const handler = makeTestHandler();
+
+    const htmlRes = await handler(
+      new Request("https://mcp.data.verasight.io/", {
+        headers: { Accept: "text/html,application/xhtml+xml" },
+      }),
+    );
+    expect(htmlRes.status).toBe(200);
+    expect(htmlRes.headers.get("content-type")).toContain("text/html");
+    const html = await htmlRes.text();
+    expect(html).toContain("https://mcp.data.verasight.io/mcp");
+    expect(html).toContain("research@verasight.io");
+    expect(html).toContain("https://github.com/Verasight/verasight-mcp");
+    expect(html).toContain("Verasight Data Library MCP");
+    expect(html).toContain(
+      'data-wave-signature="built by a wave in progress. waves don\'t die."',
+    );
+
+    const cssRes = await handler(
+      new Request("https://mcp.data.verasight.io/styles.css"),
+    );
+    expect(cssRes.status).toBe(200);
+    expect(cssRes.headers.get("content-type")).toContain("text/css");
+
+    const jsRes = await handler(
+      new Request("https://mcp.data.verasight.io/app.js"),
+    );
+    expect(jsRes.status).toBe(200);
+    expect(jsRes.headers.get("content-type")).toContain("javascript");
+
+    const jsonRes = await handler(
+      new Request("https://mcp.data.verasight.io/", {
+        headers: { Accept: "application/json" },
+      }),
+    );
+    expect(jsonRes.status).toBe(200);
+    expect(jsonRes.headers.get("content-type")).toContain("application/json");
+    const meta = (await jsonRes.json()) as { docs: string };
+    expect(meta.docs).toBe("https://mcp.data.verasight.io");
   });
 });

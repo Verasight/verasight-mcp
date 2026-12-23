@@ -91,6 +91,19 @@ async function main() {
     }
   }
 
+  await runCheck("GET / landing page & docs surface", async () => {
+    const res = await fetch(`${baseUrl}/`, {
+      headers: { Accept: "text/html,application/xhtml+xml" },
+    });
+    assert.equal(res.status, 200);
+    const ct = res.headers.get("content-type") ?? "";
+    assert.ok(ct.includes("text/html"), `Expected text/html on /, got ${ct}`);
+    const html = await res.text();
+    assert.ok(html.includes("mcp.data.verasight.io/mcp"));
+    assert.ok(html.includes("research@verasight.io"));
+    return "HTML landing page HTTP 200 with endpoint and support contact";
+  });
+
   await runCheck("GET /health metadata & headers", async () => {
     const res = await fetch(healthUrl);
     assert.equal(res.status, 200);

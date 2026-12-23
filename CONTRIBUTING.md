@@ -6,7 +6,7 @@ Start here when joining the repository or opening a coding agent in this folder.
 
 1. **Clone and install:**
    ```bash
-   git clone https://github.com/waveinprogress/verasight-mcp.git
+   git clone https://github.com/Verasight/verasight-mcp.git
    cd verasight-mcp
    npm install
    ```

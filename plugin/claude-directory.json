@@ -1,0 +1,19 @@
+{
+  "name": "Verasight Data Library",
+  "one_liner": "Search published U.S. survey findings from data.verasight.io and Verasight Self-Serve methodology docs.",
+  "description": "Access Verasight's published, read-only Data Library of U.S. public opinion surveys across AI and technology, culture, health, money, politics, and sports, along with Verasight Self-Serve documentation. Every finding returns verbatim question wording, exact weighted shares, unweighted counts, screened population labels, field dates, sample size (n), margin of error, and canonical data.verasight.io links. When the Data Library does not cover a topic, date range, forecast, or demographic subgroup, the server declines cleanly rather than extrapolating.",
+  "example_prompts": [
+    "What does Verasight's latest survey say about Americans asking AI for health advice compared with doctors?",
+    "Find Verasight survey data on whether Instagram and Facebook users want to spend less time on social media, including exact question wording and sample details.",
+    "What recent survey waves has Verasight published in health and AI?",
+    "How does Verasight weight its Self-Serve U.S. adult samples?"
+  ],
+  "links": {
+    "website": "https://www.verasight.io",
+    "docs": "https://mcp.data.verasight.io",
+    "privacy_policy": "https://www.verasight.io/privacy",
+    "terms_of_service": "https://www.verasight.io/terms",
+    "support": "https://mcp.data.verasight.io",
+    "support_email": "research@verasight.io"
+  }
+}

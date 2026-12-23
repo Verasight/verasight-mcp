@@ -14,7 +14,7 @@ describe.skipIf(!runLive)("live contract against data.verasight.io and verasight
     args: Record<string, unknown>,
   ): Promise<T> {
     const res = await handler(
-      new Request("https://mcp.verasight.io/mcp", {
+      new Request("https://mcp.data.verasight.io/mcp", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -42,7 +42,7 @@ describe.skipIf(!runLive)("live contract against data.verasight.io and verasight
   }
 
   it("reports healthy live manifest and docs counts on GET /health", async () => {
-    const res = await handler(new Request("https://mcp.verasight.io/health"));
+    const res = await handler(new Request("https://mcp.data.verasight.io/health"));
     expect(res.status).toBe(200);
     const health = (await res.json()) as {
       status: string;

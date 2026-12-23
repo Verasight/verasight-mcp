@@ -1,8 +1,45 @@
+import fs from "node:fs";
+import path from "node:path";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { SUPPORTED_PROTOCOL_VERSIONS } from "@modelcontextprotocol/sdk/types.js";
 import { getSharedDataStore, type DataStore } from "../data/store.js";
 import { createVerasightMcpServer } from "../tools/register.js";
 import { createRateLimiter, type RateLimitConfig } from "./rate-limit.js";
+
+const PUBLIC_DIR = path.resolve(process.cwd(), "public");
+
+const STATIC_ASSETS: Record<string, { file: string; contentType: string }> = {
+  "/": { file: "index.html", contentType: "text/html; charset=utf-8" },
+  "/index.html": { file: "index.html", contentType: "text/html; charset=utf-8" },
+  "/styles.css": { file: "styles.css", contentType: "text/css; charset=utf-8" },
+  "/app.js": {
+    file: "app.js",
+    contentType: "application/javascript; charset=utf-8",
+  },
+  "/robots.txt": { file: "robots.txt", contentType: "text/plain; charset=utf-8" },
+  "/og-image.png": { file: "og-image.png", contentType: "image/png" },
+  "/icon-512.png": { file: "icon-512.png", contentType: "image/png" },
+  "/favicon.svg": { file: "favicon.svg", contentType: "image/svg+xml" },
+  "/verasight-wordmark.svg": {
+    file: "verasight-wordmark.svg",
+    contentType: "image/svg+xml",
+  },
+};
+
+function servePublicAsset(pathname: string): Response | null {
+  const asset = STATIC_ASSETS[pathname];
+  if (!asset) return null;
+  const fullPath = path.join(PUBLIC_DIR, asset.file);
+  if (!fs.existsSync(fullPath)) return null;
+  const body = fs.readFileSync(fullPath);
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": asset.contentType,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -270,6 +307,19 @@ export function createHttpHandler(options: HttpHandlerOptions = {}) {
     }
 
     if (pathname === "/") {
+      const accept = request.headers.get("accept") ?? "";
+      const wantsJsonOnly =
+        accept.includes("application/json") && !accept.includes("text/html");
+      if (!wantsJsonOnly && (request.method === "GET" || request.method === "HEAD")) {
+        const htmlRes = servePublicAsset("/");
+        if (htmlRes) {
+          return withCors(
+            request.method === "HEAD"
+              ? new Response(null, { status: 200, headers: htmlRes.headers })
+              : htmlRes,
+          );
+        }
+      }
       return withCors(
         new Response(
           JSON.stringify({
@@ -279,7 +329,7 @@ export function createHttpHandler(options: HttpHandlerOptions = {}) {
               health: "/health",
             },
             data_source: "https://data.verasight.io",
-            docs: "https://www.verasight.io/docs",
+            docs: "https://mcp.data.verasight.io",
           }),
           {
             status: 200,
@@ -287,6 +337,17 @@ export function createHttpHandler(options: HttpHandlerOptions = {}) {
           },
         ),
       );
+    }
+
+    if (request.method === "GET" || request.method === "HEAD") {
+      const staticRes = servePublicAsset(pathname);
+      if (staticRes) {
+        return withCors(
+          request.method === "HEAD"
+            ? new Response(null, { status: 200, headers: staticRes.headers })
+            : staticRes,
+        );
+      }
     }
 
     return withCors(new Response("Not Found", { status: 404 }));
