@@ -26,6 +26,7 @@ Phase 1 is ready for directory submission when every check below holds:
 - [x] **Four read-only MCP tools (`src/tools/`):** `search_findings`, `get_finding`, `list_topics_and_waves`, and `search_self_serve_docs` with explicit read-only annotations, human titles, Verasight icons/metadata, and policy-clean descriptions.
 - [x] **Stateless Streamable HTTP transport (`src/http/`, `api/`):** Compatible with `2025-11-25` and `2026-07-28` MCP clients, `GET /mcp` 405, `DELETE /mcp` 200, 64 KB body cap, security headers, per-IP rate limiting (120 req/min), `/health`, `/.well-known/openai-apps-challenge`, and privacy-safe aggregate logging.
 - [x] **Landing page container (`public/index.html`, `public/styles.css`, `public/app.js`):** Root `/` page for `https://mcp.data.verasight.io` with live `/health` stats, power-user install steps (Claude, ChatGPT, Cursor, Claude Code), one-click Copy/Open/Cursor actions, demo video slot, 4 tools and example prompts, scope/custom-research note, OG meta tags, and open-source transparency links, ready for visual design polish.
+- [x] **Public GitHub repository under Verasight org:** Created public `https://github.com/Verasight/verasight-mcp` under `tommylower` for open-source transparency and linked from `public/index.html`.
 - [x] **Production Vercel project created:** `verasight-mcp` deployed on Verasight's Vercel team (`verasight-c3f00df8`, `prj_uII55Vylxh0aTMLVV8UajvRRcrYL`) with `mcp.data.verasight.io` attached; exact Route 53 CNAME and TXT records ready for Verasight DNS.
 - [x] **Automated verification:** Unit/HTTP/landing/policy tests (`npm test`), 2/2 live contract tests (`npm run test:live`), **120/120** golden eval (`npm run eval`), and live HTTPS regression (`npm run verify:live`).
 - [x] **Plugin packaging and directory drafts:** Automated policy linter (`src/plugin/policy-lint.ts`), `npm run package:plugin` ZIP builder, [plugin/SKILL.md](../plugin/SKILL.md), [plugin/plugin.json](../plugin/plugin.json) (anchored to `https://mcp.data.verasight.io/mcp` and `https://mcp.data.verasight.io`), and complete Claude/OpenAI listing copy, form answers, tool annotation rationales, release notes, and 5+3 review cases in [plugin/directory-drafts.md](../plugin/directory-drafts.md).
@@ -40,8 +41,8 @@ Phase 1 is ready for directory submission when every check below holds:
 2. **Design pass (Fable) and PR #2 merge:**
    - [ ] Design visual polish for `public/index.html` + `public/styles.css`, final square connector icon (`512x512` PNG / SVG), and OG social share graphic (`public/og-image.png`).
    - [ ] Re-verify 5 live prompts (`#8`, `#15` Claude; `#16`, `#25`, `#29` + icon ChatGPT), drop `#8` and `#25` into [docs/researcher-spot-check.md](researcher-spot-check.md) (20/20), and merge PR #2 + redeploy production `mcp.data.verasight.io`.
-3. **Public GitHub repo under Verasight org + Vercel Git auto-deploy:**
-   - [ ] Publish/transfer public `verasight-mcp` under Verasight's GitHub org (transparency/trust proof), update the GitHub links in `public/index.html`, and link Verasight's Vercel project to that repo for auto-deploys from `main`.
+3. **Vercel Git auto-deploy:**
+   - [ ] Confirm Verasight's Vercel project (`verasight-c3f00df8/verasight-mcp`) is linked to `Verasight/verasight-mcp` so merges to `main` auto-deploy cleanly.
 4. **Demo recording and final plugin package:**
    - [ ] Record the 117-second walkthrough video against `https://mcp.data.verasight.io/mcp` using [docs/openai-walkthrough-script.md](openai-walkthrough-script.md), embed/link it in `public/index.html`, and rebuild `dist/verasight-plugin.zip` (`npm run package:plugin`).
 5. **3-way directory submission call (Ben, Tyler, Tommy):**

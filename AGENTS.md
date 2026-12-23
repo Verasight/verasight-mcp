@@ -6,7 +6,7 @@ Public, read-only Streamable HTTP MCP server and companion ChatGPT/Claude plugin
 
 ## Org
 
-Verasight (client engagement through Wave in Progress). GitHub target: `waveinprogress/verasight-mcp` (daily account `tommylower`).
+Verasight (client engagement through Wave in Progress). Primary public GitHub target: `Verasight/verasight-mcp` (daily account `tommylower`).
 
 ## Where things live
 
@@ -27,7 +27,7 @@ Verasight (client engagement through Wave in Progress). GitHub target: `waveinpr
 - **Citation fidelity:** Every finding response must preserve verbatim question wording, exact weighted shares, screened population, field dates, base `n`, margin of error, and canonical `data.verasight.io` URLs. Decline cleanly when the library has no data on a topic, date range, forecast, or unpublished subgroup.
 - **No tracking or ads in tool responses:** Omit internal trace, session, and request IDs from tool payloads; keep tool descriptions and outputs strictly factual (OpenAI and Anthropic directory policies).
 - **Platform compatibility:** Serve Streamable HTTP in stateless mode (`type: "none"` auth for Phase 1 public tools) with explicit `readOnlyHint`, `destructiveHint`, and `openWorldHint` annotations on every tool.
-- **Git & GitHub:** Use PR branches off `main` (`feat/`, `fix/`, `docs/`, `eval/`, `wave/`); do not push directly to `main`. Present-tense lowercase commit summaries, no agent attribution trailers. (Repo maintainer account for `waveinprogress`: `tommylower`; run `gh auth switch -h github.com -u tommylower` before `gh` commands.)
+- **Git & GitHub:** Use PR branches off `main` (`feat/`, `fix/`, `docs/`, `eval/`, `wave/`); do not push directly to `main`. Present-tense lowercase commit summaries, no agent attribution trailers. (Repo maintainer account for `Verasight`: `tommylower`; run `gh auth switch -h github.com -u tommylower` before `gh` commands.)
 - **Docs style:** Neutral tone, no em dashes.
 - **When to pause:** Pause before deploying to Verasight's production Vercel team, submitting to OpenAI or Anthropic directories, or sending external emails.
 
