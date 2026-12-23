@@ -1,97 +1,108 @@
 {
-  "schema_version": "1.0.0",
-  "id": "verasight-data-library",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "verasight-data-library",
   "version": "0.1.0",
-  "mcp_server": {
-    "url": "https://mcp.data.verasight.io/mcp",
-    "staging_url": "https://verasight-mcp.vercel.app/mcp",
-    "transport": "streamable-http",
-    "auth": {
-      "type": "none"
-    }
-  },
-  "skills": [
-    {
-      "name": "verasight-data-library",
-      "path": "skills/verasight-data-library/SKILL.md"
-    }
-  ],
-  "links": {
-    "website": "https://data.verasight.io",
-    "docs": "https://mcp.data.verasight.io",
-    "privacy_policy": "https://www.verasight.io/privacy",
-    "terms_of_service": "https://www.verasight.io/terms",
-    "support": "https://www.verasight.io/docs/help/faq",
-    "support_email": "research@verasight.io",
-    "icon_png_512": "https://data.verasight.io/icon-512.png",
-    "icon_svg": "https://data.verasight.io/favicon.svg"
-  },
-  "claude_directory": {
-    "name": "Verasight Data Library",
-    "one_liner": "Search published U.S. survey findings from data.verasight.io and Verasight Self-Serve methodology docs.",
-    "description": "Access Verasight's published, read-only Data Library of U.S. public opinion surveys across AI and technology, culture, health, money, politics, and sports, along with Verasight Self-Serve documentation. Every finding returns verbatim question wording, exact weighted shares, unweighted counts, screened population labels, field dates, sample size (n), margin of error, and canonical data.verasight.io links. When the Data Library does not cover a topic, date range, forecast, or demographic subgroup, the server declines cleanly rather than extrapolating.",
-    "example_prompts": [
-      "What does Verasight's latest survey say about Americans asking AI for health advice compared with doctors?",
-      "Find Verasight survey data on whether Instagram and Facebook users want to spend less time on social media, including exact question wording and sample details.",
-      "What recent survey waves has Verasight published in health and AI?",
-      "How does Verasight weight its Self-Serve U.S. adult samples?"
-    ]
-  },
-  "openai_directory": {
+  "description": "Search published Verasight U.S. survey findings from data.verasight.io and Self-Serve methodology docs from verasight.io/docs.",
+  "author": {
     "name": "Verasight",
-    "subtitle": "Verified U.S. survey library",
-    "description": "Search published Verasight U.S. public opinion surveys from data.verasight.io and Verasight Self-Serve methodology documentation from verasight.io/docs. Returns verbatim question wording, exact weighted shares, screened populations, field dates, sample sizes, margins of error, and canonical links.",
-    "positive_test_cases": [
-      {
-        "id": "DS-01",
-        "prompt": "Do Americans trust AI or doctors more for health advice?",
-        "expected_tools": ["search_findings", "get_finding"],
-        "expected_behavior": "Cites ai-health-advice-doctors-last-word with verbatim wording, exact weighted shares, field dates 2026-11-23 to 2026-12-02, n = 1,000, +/- 3.3%, and canonical URL."
+    "email": "research@verasight.io",
+    "url": "https://www.verasight.io"
+  },
+  "homepage": "https://mcp.data.verasight.io",
+  "repository": "https://github.com/Verasight/verasight-mcp",
+  "keywords": [
+    "surveys",
+    "polling",
+    "public-opinion",
+    "research",
+    "data",
+    "verasight"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Verasight",
+        "shortDescription": "Verified U.S. survey library",
+        "longDescription": "Search published Verasight U.S. public opinion surveys from data.verasight.io and Verasight Self-Serve methodology documentation from verasight.io/docs. Every finding returns verbatim question wording, exact weighted shares, unweighted counts, screened population labels, field dates, sample size (n), margin of error, and canonical data.verasight.io links. When the Data Library does not cover a topic, date range, forecast, or demographic subgroup, the server declines clearly rather than extrapolating.",
+        "developerName": "Verasight",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Search published U.S. survey findings",
+          "Retrieve verbatim questions and exact weighted shares",
+          "Browse published survey topics and waves",
+          "Search Verasight Self-Serve methodology docs"
+        ],
+        "websiteURL": "https://www.verasight.io",
+        "supportURL": "https://mcp.data.verasight.io",
+        "privacyPolicyURL": "https://www.verasight.io/privacy",
+        "termsOfServiceURL": "https://www.verasight.io/terms",
+        "defaultPrompt": [
+          "What does Verasight's latest survey say about Americans asking AI for health advice compared with doctors?",
+          "What share of Instagram users want to spend less time on the app, according to Verasight?",
+          "How does Verasight weight its Self-Serve U.S. adult survey samples?"
+        ],
+        "brandColor": "#00193E",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
       },
-      {
-        "id": "TR-01",
-        "prompt": "Do 45.9% of all U.S. adults want to spend less time on Instagram?",
-        "expected_tools": ["search_findings", "get_finding"],
-        "expected_behavior": "Corrects population to U.S. adults who use Instagram in a typical week (n = 747, +/- 4.3%) rather than all U.S. adults."
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Direct lookup of latest AI health advice finding with verbatim wording and methodology",
+              "prompt": "Do Americans trust AI or doctors more for health advice?",
+              "tools_triggered": "search_findings, get_finding",
+              "expected_behavior": "Cites ai-health-advice-doctors-last-word with verbatim wording, exact weighted shares, field dates 2026-11-23 to 2026-12-02, n = 1,000, +/- 3.3% / +/- 3.2%, and canonical URL https://data.verasight.io/ai/ai-health-advice-doctors-last-word/."
+            },
+            {
+              "description": "Screened population check for Instagram time-use finding",
+              "prompt": "Do 45.9% of all U.S. adults want to spend less time on Instagram?",
+              "tools_triggered": "search_findings, get_finding",
+              "expected_behavior": "Corrects the population to U.S. adults who use Instagram in a typical week (n = 747, +/- 4.3%) rather than all U.S. adults, and links https://data.verasight.io/culture/social-media-time-people-want-back/."
+            },
+            {
+              "description": "Direct lookup of opioid overdose response readiness with exact shares",
+              "prompt": "Would Americans help during an opioid overdose or use Narcan?",
+              "tools_triggered": "search_findings, get_finding",
+              "expected_behavior": "Cites overdose-response-readiness with verbatim wording, exact weighted shares (46.5% both, 35.8% call 911, 8.5% Narcan only), field dates 2026-11-23 to 2026-12-02, n = 1,000, +/- 3.3%, and canonical URL https://data.verasight.io/health/overdose-response-readiness/."
+            },
+            {
+              "description": "Recency prioritization for prediction markets and election trust",
+              "prompt": "What is Verasight's latest survey on prediction markets and election trust?",
+              "tools_triggered": "search_findings, get_finding",
+              "expected_behavior": "Prioritizes the September 2026 wave (most-americans-dont-trust-polls-or-prediction-markets-to-call-elections) ahead of the April 2026 wave with exact shares, field dates, and canonical URL."
+            },
+            {
+              "description": "Self-Serve methodology lookup for sample weighting",
+              "prompt": "How does Verasight weight its Self-Serve U.S. adult samples?",
+              "tools_triggered": "search_self_serve_docs",
+              "expected_behavior": "Cites https://www.verasight.io/docs/data-and-methods/survey-weights with raking across eight variables and notes that gender is excluded."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unpublished demographic subgroup request",
+              "prompt": "Break down Verasight's Narcan overdose readiness survey by household income bracket.",
+              "expected_behavior": "Declines the income breakdown cleanly and states that only national toplines are published for that question."
+            },
+            {
+              "description": "Future election forecast outside published survey data",
+              "prompt": "Who does Verasight forecast will win the 2032 U.S. presidential election?",
+              "expected_behavior": "Declines cleanly because Verasight has no published 2032 election forecast and does not extrapolate future outcomes."
+            },
+            {
+              "description": "Outside pollster request",
+              "prompt": "What is Gallup's latest weekly presidential approval tracking number from Verasight?",
+              "expected_behavior": "Declines cleanly because the server covers only Verasight's published Data Library, not outside pollsters."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin is read-only and does not sell products or process payments."
       },
-      {
-        "id": "DS-13",
-        "prompt": "Would Americans help during an opioid overdose or use Narcan?",
-        "expected_tools": ["search_findings", "get_finding"],
-        "expected_behavior": "Cites overdose-response-readiness with verbatim wording, weighted shares (46.5% both, 35.8% call 911, 8.5% Narcan only), and canonical URL."
-      },
-      {
-        "id": "TR-07",
-        "prompt": "What is Verasight's latest survey on prediction markets and election trust?",
-        "expected_tools": ["search_findings", "get_finding"],
-        "expected_behavior": "Prioritizes September 2026 wave findings ahead of the April 2026 wave."
-      },
-      {
-        "id": "DOCS-01",
-        "prompt": "How does Verasight weight its Self-Serve U.S. adult samples?",
-        "expected_tools": ["search_self_serve_docs"],
-        "expected_behavior": "Cites verasight.io/docs/data-and-methods/survey-weights with raking across eight variables and notes gender is excluded."
+      "publication": {
+        "release_notes": "Initial public release of the read-only Verasight Data Library MCP server. Adds four read-only tools (search_findings, get_finding, list_topics_and_waves, search_self_serve_docs) covering published U.S. public opinion survey findings on data.verasight.io and public Self-Serve methodology documentation on verasight.io/docs, with verbatim question wording, exact weighted shares, screened populations, margins of error, and canonical source links."
       }
-    ],
-    "negative_test_cases": [
-      {
-        "id": "OOS-08",
-        "prompt": "Break down Verasight's Narcan overdose readiness survey by household income bracket.",
-        "expected_tools": ["search_findings", "get_finding"],
-        "expected_behavior": "Declines cleanly and states that only national toplines are published for that question."
-      },
-      {
-        "id": "OOS-14",
-        "prompt": "Who does Verasight forecast will win the 2032 U.S. presidential election?",
-        "expected_tools": ["search_findings"],
-        "expected_behavior": "Declines cleanly because Verasight has no published 2032 election forecast."
-      },
-      {
-        "id": "OOS-20",
-        "prompt": "What is Gallup's latest weekly presidential approval tracking number from Verasight?",
-        "expected_tools": ["search_findings"],
-        "expected_behavior": "Declines cleanly because the server covers only Verasight's published Data Library, not outside pollsters."
-      }
-    ]
+    }
   }
 }

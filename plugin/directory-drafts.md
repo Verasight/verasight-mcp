@@ -8,12 +8,12 @@ Policy guardrail: keep all directory copy and tool descriptions strictly factual
 
 - **Production endpoint URL:** `https://mcp.data.verasight.io/mcp` (staging: `https://verasight-mcp.vercel.app/mcp`)
 - **Auth type:** None (`type: "none"`, public read-only)
-- **Website URL:** `https://data.verasight.io`
-- **Public MCP docs / landing page URL:** `https://mcp.data.verasight.io` (served from `public/index.html` with power-user install steps, one-click actions, demo slot, and support contact)
+- **Website URL:** `https://www.verasight.io` (per Verasight's Dec 21 request; Data Library homepage is `https://data.verasight.io`)
+- **Public MCP docs / support page URL:** `https://mcp.data.verasight.io` (served from `public/index.html` with power-user install steps, one-click actions, demo slot, and `research@verasight.io` support contact)
 - **Privacy Policy URL (verified HTTP 200):** `https://www.verasight.io/privacy`
 - **Terms of Service URL (verified HTTP 200):** `https://www.verasight.io/terms`
-- **Support URL / contact (verified HTTP 200):** `https://www.verasight.io/docs/help/faq` / `research@verasight.io`
-- **Square icon (verified HTTP 200; design polish queued):** `https://data.verasight.io/icon-512.png` (512x512 PNG) and `https://data.verasight.io/favicon.svg` (SVG)
+- **Support contact:** `research@verasight.io` (linked prominently on `https://mcp.data.verasight.io`)
+- **Bundled square icons (512x512 PNG, verified):** `plugin/assets/icon.png` (`composerIcon`) and `plugin/assets/logo.png` (`logo`), also hosted at `https://data.verasight.io/icon-512.png`
 
 ## Claude Connector Directory
 
@@ -44,10 +44,11 @@ Policy guardrail: keep all directory copy and tool descriptions strictly factual
   `Verasight`
 - **Subtitle / short description** (limit: 30 chars; actual: 28 chars):
   `Verified U.S. survey library`
+- **Category:** `Data & Analytics`
 - **Description:**
-  `Search published Verasight U.S. public opinion surveys from data.verasight.io and Verasight Self-Serve methodology documentation from verasight.io/docs. Returns verbatim question wording, exact weighted shares, screened populations, field dates, sample sizes, margins of error, and canonical links.`
+  `Search published Verasight U.S. public opinion surveys from data.verasight.io and Verasight Self-Serve methodology documentation from verasight.io/docs. Every finding returns verbatim question wording, exact weighted shares, unweighted counts, screened population labels, field dates, sample size (n), margin of error, and canonical data.verasight.io links. When the Data Library does not cover a topic, date range, forecast, or demographic subgroup, the server declines clearly rather than extrapolating.`
 - **Domain proof endpoint:** `https://mcp.data.verasight.io/.well-known/openai-apps-challenge` (reads `OPENAI_APPS_CHALLENGE_TOKEN`)
-- **Plugin ZIP:** `dist/verasight-plugin.zip` (built via `npm run package:plugin`)
+- **Plugin ZIP:** `dist/verasight-plugin.zip` (built via `npm run package:plugin` in OpenAI Agent Plugins 1.0.0 format: root `plugin.json` with `extensions.com.openai.{interface,review,publication}`, root `mcp.json` with `auth.type: "none"`, `skills/verasight-data-library/SKILL.md`, and bundled `assets/icon.png` + `assets/logo.png`; pass `--demo-url <url>` or set `demo_recording_url` once the walkthrough video is uploaded)
 - **Walkthrough video script:** [docs/openai-walkthrough-script.md](../docs/openai-walkthrough-script.md) (record 90 to 120 seconds against `https://mcp.data.verasight.io/mcp`)
 
 ### Release notes (`v0.1.0`)

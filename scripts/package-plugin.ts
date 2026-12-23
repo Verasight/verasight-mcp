@@ -6,6 +6,8 @@ import { createDataStore } from "../src/data/store.js";
 import { createHttpHandler } from "../src/http/app.js";
 import {
   lintPluginAndTools,
+  type ClaudeDirectoryMetadata,
+  type McpManifest,
   type PluginManifest,
   type ToolMetadataItem,
 } from "../src/plugin/policy-lint.js";
@@ -40,29 +42,58 @@ async function getRegisteredTools(): Promise<ToolMetadataItem[]> {
 async function main() {
   const args = process.argv.slice(2);
   let targetUrl: string | undefined;
+  let demoUrl: string | undefined;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === "--url" && args[i + 1]) {
       targetUrl = args[i + 1];
+      i += 1;
+    } else if (args[i] === "--demo-url" && args[i + 1]) {
+      demoUrl = args[i + 1];
       i += 1;
     }
   }
 
   const rootDir = process.cwd();
-  const manifestPath = path.join(rootDir, "plugin/plugin.json");
-  const skillPath = path.join(rootDir, "plugin/SKILL.md");
+  const pluginDir = path.join(rootDir, "plugin");
+  const manifestPath = path.join(pluginDir, "plugin.json");
+  const mcpPath = path.join(pluginDir, "mcp.json");
+  const claudeDirPath = path.join(pluginDir, "claude-directory.json");
+  const skillPath = path.join(pluginDir, "SKILL.md");
 
   const rawManifest = JSON.parse(
     fs.readFileSync(manifestPath, "utf8"),
   ) as PluginManifest;
+  const rawMcp = JSON.parse(fs.readFileSync(mcpPath, "utf8")) as McpManifest;
+  const rawClaude = fs.existsSync(claudeDirPath)
+    ? (JSON.parse(
+        fs.readFileSync(claudeDirPath, "utf8"),
+      ) as ClaudeDirectoryMetadata)
+    : undefined;
+
   if (targetUrl) {
-    rawManifest.mcp_server.url = targetUrl;
+    for (const server of Object.values(rawMcp.mcpServers)) {
+      server.url = targetUrl;
+    }
+  }
+  if (demoUrl) {
+    rawManifest.extensions["com.openai"].review.demo_recording_url = demoUrl;
   }
 
   const tools = await getRegisteredTools();
-  const lint = lintPluginAndTools(rawManifest, tools, SERVER_INSTRUCTIONS);
+  const lint = lintPluginAndTools({
+    pluginManifest: rawManifest,
+    mcpManifest: rawMcp,
+    claudeDirectory: rawClaude,
+    tools,
+    serverInstructions: SERVER_INSTRUCTIONS,
+    pluginBaseDir: pluginDir,
+  });
 
   console.log("=== Directory Policy Lint ===");
   console.log(JSON.stringify(lint.counts, null, 2));
+  for (const warning of lint.warnings) {
+    console.warn(`WARNING: ${warning}`);
+  }
   if (!lint.passed) {
     console.error("Policy lint FAILED:");
     for (const err of lint.errors) {
@@ -80,22 +111,45 @@ async function main() {
   try {
     const skillDestDir = path.join(
       stagingDir,
-      "skills/verasight-data-library",
+      "skills",
+      rawManifest.name,
     );
     fs.mkdirSync(skillDestDir, { recursive: true });
     fs.writeFileSync(
       path.join(stagingDir, "plugin.json"),
       JSON.stringify(rawManifest, null, 2) + "\n",
     );
+    fs.writeFileSync(
+      path.join(stagingDir, "mcp.json"),
+      JSON.stringify(rawMcp, null, 2) + "\n",
+    );
     fs.writeFileSync(path.join(skillDestDir, "SKILL.md"), skillText);
+
+    // Copy every referenced visual asset under its relative path (e.g. ./assets/icon.png)
+    const iface = rawManifest.extensions["com.openai"].interface;
+    const assetPaths = new Set<string>(
+      [
+        iface.composerIcon,
+        iface.composerIconDark,
+        iface.logo,
+        iface.logoDark,
+      ].filter((p): p is string => Boolean(p)),
+    );
+    for (const relPath of assetPaths) {
+      const srcAsset = path.resolve(pluginDir, relPath);
+      const destAsset = path.resolve(stagingDir, relPath);
+      fs.mkdirSync(path.dirname(destAsset), { recursive: true });
+      fs.copyFileSync(srcAsset, destAsset);
+    }
 
     fs.mkdirSync(path.dirname(outZip), { recursive: true });
     if (fs.existsSync(outZip)) fs.unlinkSync(outZip);
 
     execFileSync("zip", ["-rq", outZip, "."], { cwd: stagingDir });
     const stat = fs.statSync(outZip);
+    const firstServer = Object.values(rawMcp.mcpServers)[0];
     console.log(
-      `Packaged ${outZip} (${stat.size} bytes, endpoint=${rawManifest.mcp_server.url})`,
+      `Packaged ${outZip} (${stat.size} bytes, endpoint=${firstServer?.url ?? "unknown"})`,
     );
   } finally {
     fs.rmSync(stagingDir, { recursive: true, force: true });

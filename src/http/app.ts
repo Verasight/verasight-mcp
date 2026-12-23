@@ -20,6 +20,10 @@ const STATIC_ASSETS: Record<string, { file: string; contentType: string }> = {
   "/og-image.png": { file: "og-image.png", contentType: "image/png" },
   "/icon-512.png": { file: "icon-512.png", contentType: "image/png" },
   "/favicon.svg": { file: "favicon.svg", contentType: "image/svg+xml" },
+  "/verasight-wordmark.svg": {
+    file: "verasight-wordmark.svg",
+    contentType: "image/svg+xml",
+  },
 };
 
 function servePublicAsset(pathname: string): Response | null {

@@ -322,7 +322,7 @@ describe("HTTP MCP server", () => {
     expect(html).toContain("https://mcp.data.verasight.io/mcp");
     expect(html).toContain("research@verasight.io");
     expect(html).toContain("https://github.com/Verasight/verasight-mcp");
-    expect(html).toContain("cursor://anysphere.cursor-deeplink/mcp/install");
+    expect(html).toContain("Verasight Data Library MCP");
     expect(html).toContain(
       'data-wave-signature="built by a wave in progress. waves don\'t die."',
     );
